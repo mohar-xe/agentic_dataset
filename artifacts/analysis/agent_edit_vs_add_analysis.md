@@ -166,7 +166,7 @@ renaming unresolvable automatically. **Proposition-level reading is safer.**
 
 ## 5. Reconciliation with the seven majors
 
-Nothing here contradicts `spring_vs_final_audit.md`; it sharpens it.
+Nothing here contradicts `artifacts/analysis/spring_vs_final_audit.md`; it sharpens it.
 
 * SPRING is partial everywhere (mean coverage **0.542** → agent **0.704**;
   +0.162; 64/96 improved, 26 unchanged, 6 slightly worse). SPRING-omitted
@@ -186,7 +186,7 @@ Nothing here contradicts `spring_vs_final_audit.md`; it sharpens it.
   vs 21.8). The SPRING-missing gradient is this length effect; flat within
   ≥25-word sentences.
 
-Full details: `spring_vs_final_audit.md`, `spring_vs_final_audit.csv`.
+Full details: `artifacts/analysis/spring_vs_final_audit.md`, `artifacts/analysis/spring_vs_final_audit.csv`.
 
 ---
 
@@ -212,7 +212,7 @@ plus **`lost`** (23 SPRING-present words dropped) is exactly what such a check
 would reject. **Raw node-count / concept-novelty cannot**, because renaming
 inflates it. Combine with a clause checklist for ≥25-word sentences.
 
-Recommended checks (see `spring_vs_final_audit.md` §7): monotonic-repair check;
+Recommended checks (see `artifacts/analysis/spring_vs_final_audit.md` §7): monotonic-repair check;
 clause checklist; structural lint on the base surfaced to the model (duplicate
 roles, inverse-role duplicates, `cause-01` with coordinated `:ARG0`, cycles,
 numeric `:mod`); separate structural vs coverage verdicts; second pass asking
@@ -222,12 +222,12 @@ only "which clause is missing or mis-scoped?".
 
 ## 7. Visual + reproducible artifacts
 
-* **`spring_vs_agent.html`** — self-contained, 15 cases (exactly those in
-  `gemma4_31b_quality_audit.excalidraw`), SPRING left vs AGENT right, full
+* **`artifacts/diagrams/spring_vs_agent.html`** — self-contained, 15 cases (exactly those in
+  `artifacts/diagrams/gemma4_31b_quality_audit.excalidraw`), SPRING left vs AGENT right, full
   sentence + full graph, no truncation, **green = retained/recovered, red =
   lost/corrupted**, dashed red defect lines, per-case notes + word lists.
-* **`spring_vs_final_audit.md` / `.csv`** — full SPRING-vs-final audit.
-* **`gemma4_31b_quality_audit.excalidraw`** — the original 15-case diagram;
+* **`artifacts/analysis/spring_vs_final_audit.md` / `.csv`** — full SPRING-vs-final audit.
+* **`artifacts/diagrams/gemma4_31b_quality_audit.excalidraw`** — the original 15-case diagram;
   shareable URL `https://excalidraw.com/#json=9UzUml8ESVu-AhMVVEa5-,snQwqBPv16A0QOte5vC0Cg`.
 * Generators: `/tmp/opencode/excalidraw/make_html.py`,
   `/tmp/opencode/excalidraw/sharper.py`, `/tmp/opencode/excalidraw/spring_audit.py`.

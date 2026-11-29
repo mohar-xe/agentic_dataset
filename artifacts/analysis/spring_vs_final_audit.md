@@ -233,7 +233,7 @@ defect.
 data/precomputed/graphs.jsonl
 
 # per-record audit table
-spring_vs_final_audit.csv
+artifacts/analysis/spring_vs_final_audit.csv
 ```
 
 Columns: `spring_coverage`, `final_coverage`, `coverage_gain`,

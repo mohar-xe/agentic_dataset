@@ -95,7 +95,7 @@ starting point, not a reason to drop the sentence.
 1. **Python and packages.** Python 3.11 is recommended. Install
    `requirements.txt` as shown above. Do not upgrade `transformers` past the
    pin: `amrlib` 0.8.1 still uses a tokenizer attribute that 5.x removed.
-2. **Settings.** Copy `config.example.json` to `config.json`, then set
+2. **Settings.** Copy `config/example.json` to `config.json`, then set
    `llm.api_key` and `model`. `config.json` is ignored by git. Environment
    variables (`AMR_API_URL`, `AMR_API_KEY`, `AMR_MODEL`) win over the file.
 3. **Corpus.** `data/india.db` is the India-only database. It is not built
@@ -182,7 +182,7 @@ raising `--workers` will not raise the Wikimedia limit.
 ## Configuration and resources
 
 Defaults are in `config.py`. A local `config.json` (copy
-`config.example.json`) overrides them. Priority:
+`config/example.json`) overrides them. Priority:
 
 ```
 defaults < config.json < environment < CLI
@@ -258,7 +258,7 @@ checker, and all helpers live in this directory. The corpus is the India-only
 
 ## Plan drawing
 
-`agentic_amr_dataset_final.excalidraw` walks one real sentence through ten
+`artifacts/diagrams/agentic_amr_dataset_final.excalidraw` walks one real sentence through ten
 moments: the corpus text, the SPRING graph, the two unclear names, the
 decision, the edits, the final graph, the rewritten sentence, the check, the
 memory, and the saved result. Beside it is the agent's tool layout.
