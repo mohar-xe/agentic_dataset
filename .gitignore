@@ -11,3 +11,6 @@ data/amr_spring.jsonl
 data/spring/
 data/kaggle_runs/
 kaggle_pipeline/upload/
+
+# single virtual environment (never committed)
+.venv/

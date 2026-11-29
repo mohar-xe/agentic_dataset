@@ -1,0 +1,560 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>Gemma 4 31B Legal-AMR Quality Audit</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:#111;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.45}
+body{padding:12px}
+.wrap{max-width:900px;width:100%;margin:0 auto}
+h1{font-size:18px;margin:4px 0}
+.legend{font-size:12px;color:#555;margin:4px 0 10px}
+h2{font-size:14px;margin:14px 0 6px}
+.case{border:1px solid #e5e7eb;border-left:4px solid #999;border-radius:8px;padding:9px 11px;margin:8px 0}
+.chead{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;margin-bottom:5px}
+.badge{color:#fff;font-weight:700;font-size:10px;padding:2px 7px;border-radius:999px}
+code{background:#f3f4f6;padding:1px 4px;border-radius:4px;font-size:11px}
+.muted{color:#6b7280}
+.sent{margin:4px 0;padding:6px 8px;background:#f9fafb;border:1px solid #eee;border-radius:6px;font-size:12.5px}
+.graph{margin:5px 0;padding:7px 9px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:6px;
+ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;line-height:1.4;
+ white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;overflow:visible;max-height:none}
+.wrong{border:1px dashed;border-radius:6px;padding:6px 8px;margin-top:5px}
+.wtitle{font-size:10px;font-weight:700;letter-spacing:.03em;margin-bottom:3px}
+.frag{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;border:1px dashed;border-radius:5px;
+ padding:3px 6px;margin:3px 0;background:#fff;white-space:pre-wrap;word-break:break-word}
+.expl{font-size:12px}
+</style></head><body><div class="wrap">
+<h1>Gemma 4 31B · Legal-AMR · Quality Audit</h1>
+<div class="legend">15 cases from gemma4_31b_quality_audit.excalidraw · full sentence + full graph, nothing truncated · short "what is wrong" + dashed box on the specific part.</div>
+<h2>MAJOR</h2>
+
+<section class="case" style="border-left-color:#dc2626">
+  <div class="chead"><span class="badge" style="background:#dc2626">MAJOR</span>
+    <code>legal-000005</code> <span class="muted">livelaw · article 1</span></div>
+  <div class="sent">While Indian law acknowledges and recognises the reinforcement of accessibility of entertainment to people with disabilities, it fails to unveil the differentiation between physical accessibility and entertainment accessibility.</div>
+  <pre class="graph">(f / fail-01
+      :ARG0 (l / statute
+            :legal-jurisdiction &quot;India&quot;)
+      :ARG1 (u / unveil-01
+            :ARG0 l
+            :ARG1 (d / differentiate-01
+                  :ARG1 (a1 / accessibility
+                        :mod (p / physical))
+                  :ARG2 (a2 / accessibility
+                        :mod (e / entertainment)))))</pre>
+  <div class="wrong" style="border-color:#dc2626;background:#fee2e2">
+    <div class="wtitle" style="color:#dc2626">WHAT IS WRONG</div>
+    <div class="frag" style="border-color:#dc2626">While Indian law acknowledges and recognises…</div>
+    <div class="expl">Concessive clause &#x27;While Indian law acknowledges and recognises the reinforcement…&#x27; is missing.</div>
+  </div>
+</section>
+
+<section class="case" style="border-left-color:#dc2626">
+  <div class="chead"><span class="badge" style="background:#dc2626">MAJOR</span>
+    <code>legal-000023</code> <span class="muted">livelaw · article 1</span></div>
+  <div class="sent">the Delhi High Court has since treated the grievance as extending beyond a single film to the broader question of accessibility in cinema, directing stakeholders to arrive at a workable resolution.</div>
+  <pre class="graph">(t / treat-01
+      :ARG0 (c / gov-entity :legal-name &quot;Delhi High Court&quot;)
+      :ARG1 (g / grievance)
+      :ARG2 (e / extend-01
+            :ARG1 g
+            :ARG4 (b / beyond
+                  :op1 (f / film
+                        :mod (s / single)))
+            :ARG4 (q / question
+                  :mod (b2 / broad)
+                  :ARG1 (a / accessibility
+                        :location (c2 / cinema))))
+      :time (s2 / since)
+      :ARG1-of (d / direct-01
+            :ARG1 (s3 / stakeholder)
+            :ARG2 (a2 / arrive-01
+                  :ARG1 (r / resolution
+                        :mod (w / workable)))))</pre>
+  <div class="wrong" style="border-color:#dc2626;background:#fee2e2">
+    <div class="wtitle" style="color:#dc2626">WHAT IS WRONG</div>
+    <div class="frag" style="border-color:#dc2626">:ARG4 x2  +  :ARG1 x2 on direct-01</div>
+    <div class="expl">Duplicate :ARG4 on extend-01, and two :ARG1 on direct-01.</div>
+  </div>
+</section>
+
+<section class="case" style="border-left-color:#dc2626">
+  <div class="chead"><span class="badge" style="background:#dc2626">MAJOR</span>
+    <code>legal-000026</code> <span class="muted">livelaw · article 1</span></div>
+  <div class="sent">In January 2023, two visually impaired spectators were stopped from entering Holkar Stadium in Indore because their accompanying aides did not possess separate tickets, and were allowed entry only after intervention by senior police officials, rather than as a matter of established right.</div>
+  <pre class="graph">(s / stop-01
+      :ARG1 (e / enter-01
+            :ARG0 (p / person
+                  :quant 2
+                  :mod (v / visually-impaired)
+                  :ARG1-of (s2 / spectator))
+            :ARG1 (st / stadium
+                  :legal-name &quot;Holkar Stadium&quot;
+                  :location (c / city
+                        :name &quot;Indore&quot;)))
+      :time (d / date-entity
+            :month 1
+            :year 2023)
+      :ARG1-of (c2 / cause-01
+            :ARG0 (a / and
+                  :op1 (p2 / possess-01
+                        :polarity -
+                        :ARG0 (a2 / aide
+                              :ARG1-of (a3 / accompany-01
+                                    :ARG1 p))
+                        :ARG1 (t / ticket
+                              :mod (s3 / separate)))
+                  :op2 (a4 / allow-01
+                        :ARG1 (e2 / enter-01
+                              :ARG0 p)
+                        :time (a5 / after
+                              :op1 (i / intervene-01
+                                    :ARG0 (o / official
+                                          :mod (s4 / senior)
+                                          :ARG1-of (p3 / police)))
+                              :mod (o2 / only))
+                        :ARG1-of (i2 / instead-of-91
+                              :ARG2 (m / matter
+                                    :topic (r / right
+                                          :ARG1-of (e3 / establish-01))))))))</pre>
+  <div class="wrong" style="border-color:#dc2626;background:#fee2e2">
+    <div class="wtitle" style="color:#dc2626">WHAT IS WRONG</div>
+    <div class="frag" style="border-color:#dc2626">allow-01 inside cause-01 :ARG0</div>
+    <div class="expl">allow-01 wrongly added as a cause of stopping.</div>
+  </div>
+</section>
+
+<section class="case" style="border-left-color:#dc2626">
+  <div class="chead"><span class="badge" style="background:#dc2626">MAJOR</span>
+    <code>legal-000037</code> <span class="muted">livelaw · article 1</span></div>
+  <div class="sent">If this is true for accessibility rules in general, the entertainment specific duties under Sections 29 and 30, framed in similarly soft language and never tested this way, are open to the same objection.</div>
+  <pre class="graph">(o / open-07
+      :ARG1 (d / duty
+            :legal-name &quot;entertainment specific duties&quot;
+            :part-of (p / provision :legal-level &quot;section&quot; :legal-name &quot;Section 29&quot;)
+            :part-of (p2 / provision :legal-level &quot;section&quot; :legal-name &quot;Section 30&quot;)
+            :ARG1-of (f / frame-03
+                  :ARG2 (l / language
+                        :mod (s / soft-02)))
+            :ARG1-of (t / test-01
+                  :polarity -
+                  :time (e / ever)))
+      :ARG2 (o2 / objection))</pre>
+  <div class="wrong" style="border-color:#dc2626;background:#fee2e2">
+    <div class="wtitle" style="color:#dc2626">WHAT IS WRONG</div>
+    <div class="frag" style="border-color:#dc2626">If this is true for accessibility rules in general</div>
+    <div class="expl">Conditional &#x27;If this is true…&#x27; premise is missing.</div>
+  </div>
+</section>
+
+<section class="case" style="border-left-color:#dc2626">
+  <div class="chead"><span class="badge" style="background:#dc2626">MAJOR</span>
+    <code>legal-000179</code> <span class="muted">livelaw · article 4</span></div>
+  <div class="sent">Justice Leila Seth is rightly remembered as the first woman to be designated a Senior Advocate by the Supreme Court, the first woman judge of the Delhi High Court and the first woman to become Chief Justice of a State High Court in India, but beyond these historic firsts lie two rather unusual stories; bats in a makeshift toilet at The Hon&#x27;ble High Court of Judicature at Patna and a grateful litigant who called her “Leila Babu” together both these occurrences offer a glimpse of the woman behind the milestones and the profession she helped change.</div>
+  <pre class="graph">(c / contrast-01
+      :ARG1 (r / remember-01
+            :ARG1 (p / person
+                  :legal-name &quot;Justice Leila Seth&quot;
+                  :wiki &quot;Leila_Seth&quot;)
+            :ARG2 (a / and
+                  :op1 (w1 / person
+                        :legal-name &quot;Justice Leila Seth&quot;
+                        :wiki &quot;Leila_Seth&quot;
+                        :ARG1-of (d / designate-01
+                              :ARG0 (sc / gov-entity
+                                    :legal-type &quot;court&quot;
+                                    :legal-name &quot;Supreme Court of India&quot;
+                                    :wiki &quot;Supreme_Court_of_India&quot;)
+                              :ARG2 (r1 / role
+                                    :legal-name &quot;Senior Advocate&quot;)))
+                  :op2 (w2 / person
+                        :legal-name &quot;Justice Leila Seth&quot;
+                        :wiki &quot;Leila_Seth&quot;
+                        :ARG1-of (j / judge-01
+                              :ARG1 (dhc / gov-entity
+                                    :legal-type &quot;court&quot;
+                                    :legal-name &quot;Delhi High Court&quot;
+                                    :wiki &quot;Delhi_High_Court&quot;)))
+                  :op3 (w3 / person
+                        :legal-name &quot;Justice Leila Seth&quot;
+                        :wiki &quot;Leila_Seth&quot;
+                        :ARG1-of (c1 / chief-justice-01
+                              :ARG1 (shc / gov-entity
+                                    :legal-type &quot;court&quot;
+                                    :legal-name &quot;State High Court&quot;
+                                    :location (i / country :name &quot;India&quot;))))))
+      :ARG2 (l / lie-01
+            :ARG1 (s / story
+                  :quant 2
+                  :mod (u / unusual)
+                  :example (a1 / and
+                        :op1 (b / bat
+                              :location (t / toilet
+                                    :mod (m / makeshift)
+                                    :part-of (phc / gov-entity
+                                          :legal-type &quot;court&quot;
+                                          :legal-name &quot;The Hon&#x27;ble High Court of Judicature at Patna&quot;
+                                          :wiki &quot;Patna_High_Court&quot;)))
+                        :op2 (lit / person
+                              :mod (g / grateful)
+                              :ARG0-of (c2 / call-01
+                                    :ARG1 (p2 / person
+                                          :legal-name &quot;Justice Leila Seth&quot;
+                                          :wiki &quot;Leila_Seth&quot;)
+                                    :ARG2 (n / name :value &quot;Leila Babu&quot;)))))
+            :ARG2 (o / offer-01
+                  :ARG0 (e / occurrence
+                        :quant 2)
+                  :ARG1 (g1 / glimpse
+                        :ARG1 (p3 / person
+                              :legal-name &quot;Justice Leila Seth&quot;
+                              :wiki &quot;Leila_Seth&quot;
+                              :ARG1-of (b1 / behind-01
+                                    :ARG2 (m1 / milestone)))
+                        :ARG2 (pr / profession
+                              :ARG1-of (c3 / change-01
+                                    :ARG0 (p4 / person
+                                          :legal-name &quot;Justice Leila Seth&quot;
+                                          :wiki &quot;Leila_Seth&quot;)))))))</pre>
+  <div class="wrong" style="border-color:#dc2626;background:#fee2e2">
+    <div class="wtitle" style="color:#dc2626">WHAT IS WRONG</div>
+    <div class="frag" style="border-color:#dc2626">first woman (x3)</div>
+    <div class="expl">&#x27;first woman&#x27; dropped from all three historic firsts.</div>
+  </div>
+</section>
+
+<section class="case" style="border-left-color:#dc2626">
+  <div class="chead"><span class="badge" style="background:#dc2626">MAJOR</span>
+    <code>legal-000191</code> <span class="muted">livelaw · article 4</span></div>
+  <div class="sent">When Justice Leila Seth asked her only female colleague how she managed, the response was blunt, how could Justice Seth expect to practise successfully in Bihar if she was afraid of bats?</div>
+  <pre class="graph">(a / and
+      :op1 (r / respond-01
+            :ARG0 (c / colleague
+                  :mod (f / female)
+                  :mod (o / only)
+                  :poss (s / person :name (n / &quot;Justice Leila Seth&quot;)))
+            :ARG1 (b / blunt-01))
+      :op2 (e / expect-01
+            :ARG0 s
+            :ARG1 (p / practise-01
+                  :manner (s2 / successfully)
+                  :location (b2 / city :name (n2 / &quot;Bihar&quot;)))
+            :condition (f2 / fear-01
+                  :ARG0 s
+                  :ARG1 (b3 / bat))))</pre>
+  <div class="wrong" style="border-color:#dc2626;background:#fee2e2">
+    <div class="wtitle" style="color:#dc2626">WHAT IS WRONG</div>
+    <div class="frag" style="border-color:#dc2626">When Justice Leila Seth asked her… how she managed</div>
+    <div class="expl">&#x27;When… asked how she managed&#x27; clause is missing.</div>
+  </div>
+</section>
+
+<section class="case" style="border-left-color:#dc2626">
+  <div class="chead"><span class="badge" style="background:#dc2626">MAJOR</span>
+    <code>legal-000208</code> <span class="muted">livelaw · article 4</span></div>
+  <div class="sent">What stayed with Justice Leila Seth for years was a small gift from a man who had very little to offer, a simple gesture through which he expressed his gratitude to a lawyer who had made a genuine difference to his life.</div>
+  <pre class="graph">(s / stay-01
+      :ARG1 (g / gift-01
+            :mod (s2 / small)
+            :ARG0 (m / man
+                  :ARG0-of (o / offer-01
+                        :ARG1 (l / little
+                              :degree (v / very)))))
+      :ARG2 (p / person :name &quot;Justice Leila Seth&quot;)
+      :duration (y / year :quant (m2 / multiple))
+      :ARG1-of (g2 / gesture-01
+            :mod (s3 / simple)
+            :instrument-of (e / express-01
+                  :ARG0 m
+                  :ARG1 (gr / gratitude
+                        :poss m
+                        :beneficiary p))))</pre>
+  <div class="wrong" style="border-color:#dc2626;background:#fee2e2">
+    <div class="wtitle" style="color:#dc2626">WHAT IS WRONG</div>
+    <div class="frag" style="border-color:#dc2626">who had made a genuine difference to his life</div>
+    <div class="expl">&#x27;who had made a genuine difference to his life&#x27; is missing.</div>
+  </div>
+</section>
+<h2>MINOR</h2>
+
+<section class="case" style="border-left-color:#d97706">
+  <div class="chead"><span class="badge" style="background:#d97706">MINOR</span>
+    <code>legal-000073</code> <span class="muted">livelaw · article 1</span></div>
+  <div class="sent">The framework should clarify the consequences of non-compliance, which include corrective decisions or, in appropriate cases, proportionate sanctions.</div>
+  <pre class="graph">(r / recommend-01
+      :ARG1 (c / clarify-10
+            :ARG0 (f / framework)
+            :ARG1 (con / consequence-03
+                  :ARG1 (com / comply-01
+                        :polarity -)
+                  :ARG2-of (i / include-01
+                        :ARG1 (o / or
+                              :op1 (d / decide-01
+                                    :ARG3-of (cor / correct-01))
+                              :op2 (s / sanction-02
+                                    :mod (p / proportionate)
+                                    :condition (ca / case
+                                          :ARG1-of (app / appropriate-02))))))))</pre>
+  <div class="wrong" style="border-color:#d97706;background:#fef3c7">
+    <div class="wtitle" style="color:#d97706">WHAT IS WRONG</div>
+    <div class="frag" style="border-color:#d97706">:ARG2-of include-01 / :ARG1 list</div>
+    <div class="expl">include-01 relation reversed (:ARG1/:ARG2 swapped).</div>
+  </div>
+</section>
+
+<section class="case" style="border-left-color:#d97706">
+  <div class="chead"><span class="badge" style="background:#d97706">MINOR</span>
+    <code>legal-000227</code> <span class="muted">livelaw · article 4</span></div>
+  <div class="sent">Justice Leila Seth died on 5 May 2017, aged 86, having lived a life that changed the Indian legal profession in ways both visible and lasting.</div>
+  <pre class="graph">(d / die-01
+      :ARG1 (p / person
+            :legal-name &quot;Justice Leila Seth&quot;
+            :age (q / quantity-entity
+                  :quant 86
+                  :unit (y / year)))
+      :time (t / date-entity
+            :day 5
+            :month 5
+            :year 2017)
+      :ARG1-of (c / cause-01
+            :ARG0 (l / live-01
+                  :ARG0 p
+                  :ARG1 (li / life
+                        :ARG0-of (ch / change-01
+                              :ARG1 (pr / profession
+                                    :mod (l2 / legal)
+                                    :mod (c2 / country :name &quot;India&quot;))
+                              :manner (a / and
+                                    :op1 (v / visible)
+                                    :op2 (la / lasting)))))))</pre>
+  <div class="wrong" style="border-color:#d97706;background:#fef3c7">
+    <div class="wtitle" style="color:#d97706">WHAT IS WRONG</div>
+    <div class="frag" style="border-color:#d97706">die-01 :ARG1-of cause-01 :ARG0 live-01</div>
+    <div class="expl">live-01 wrongly added as a cause of dying.</div>
+  </div>
+</section>
+
+<section class="case" style="border-left-color:#d97706">
+  <div class="chead"><span class="badge" style="background:#d97706">MINOR</span>
+    <code>legal-000286</code> <span class="muted">livelaw · article 6</span></div>
+  <div class="sent"><b>original:</b> State of Haryana, 2025 INSC 162, it added that the burden of proving compliance lies on the police, that telling a relative or preparing an arrest memo does not suffice, and that once a violation is shown, the court must order release.</div><div class="sent"><b>rewritten (used for graph):</b> State of Haryana, 2025 INSC 162, 2025 INSC 162 added that the burden of proving compliance lies on the police, that telling a relative or preparing an arrest memo does not suffice, and that once a violation is shown, the court must order release.</div>
+  <pre class="graph">(a / add-01
+      :ARG0 (j / judgment
+            :legal-name &quot;2025 INSC 162&quot;
+            :legal-citation &quot;2025 INSC 162&quot;)
+      :ARG1 (a2 / and
+            :op1 (b / burden-01
+                  :ARG1 (p / gov-entity
+                        :legal-name &quot;police&quot;)
+                  :ARG2 (p2 / prove-01
+                        :ARG0 p
+                        :ARG1 (c / comply-01)))
+            :op2 (s / suffice-01
+                  :polarity -
+                  :ARG0 (o / or
+                        :op1 (t / tell-01
+                              :ARG0 p
+                              :ARG2 (r / relative))
+                        :op2 (p3 / prepare-01
+                              :ARG0 p
+                              :ARG1 (m / legal-instrument
+                                    :legal-name &quot;arrest memo&quot;
+                                    :topic (a3 / arrest-01)))))
+            :op3 (o2 / obligate-01
+                  :ARG2 (o3 / order-01
+                        :ARG0 (c2 / court)
+                        :ARG2 (r2 / release-01)
+                        :time (s2 / show-01
+                              :ARG1 (v / violate-01)))))
+      :legal-cites j)</pre>
+  <div class="wrong" style="border-color:#d97706;background:#fef3c7">
+    <div class="wtitle" style="color:#d97706">WHAT IS WRONG</div>
+    <div class="frag" style="border-color:#d97706">2025 INSC 162, 2025 INSC 162</div>
+    <div class="expl">Rewritten sentence duplicates &#x27;2025 INSC 162&#x27;.</div>
+  </div>
+</section>
+
+<section class="case" style="border-left-color:#d97706">
+  <div class="chead"><span class="badge" style="background:#d97706">MINOR</span>
+    <code>legal-000525</code> <span class="muted">scobserver · article 11</span></div>
+  <div class="sent">While Supreme Court of India considered the findings of Schedule Caste Verification Committee, Central Government of India discarded Report of the Schedule Caste Verification Committee, deeming the report “flawed”.</div>
+  <pre class="graph">(d / discard-01
+      :ARG0 (g / gov-entity
+            :legal-type &quot;state-government&quot;
+            :legal-name &quot;Central Government of India&quot;)
+      :ARG1 (r / legal-instrument
+            :legal-name &quot;Report of the Schedule Caste Verification Committee&quot;)
+      :time (c / consider-01
+            :ARG0 (sc / gov-entity
+                  :legal-type &quot;court&quot;
+                  :legal-name &quot;Supreme Court of India&quot;
+                  :wiki &quot;Supreme_Court_of_India&quot;)
+            :ARG1 (f / find-01
+                  :ARG0 (com / gov-entity
+                        :legal-type &quot;statutory-body&quot;
+                        :legal-name &quot;Schedule Caste Verification Committee&quot;)
+                  :ARG1 r))
+      :manner (de / deem-01
+            :ARG0 g
+            :ARG1 (f2 / flaw-01
+                  :ARG1 r)))</pre>
+  <div class="wrong" style="border-color:#d97706;background:#fef3c7">
+    <div class="wtitle" style="color:#d97706">WHAT IS WRONG</div>
+    <div class="frag" style="border-color:#d97706">:legal-type &quot;state-government&quot;</div>
+    <div class="expl">Central Government mis-typed as state-government.</div>
+  </div>
+</section>
+<h2>CLEAN</h2>
+
+<section class="case" style="border-left-color:#16a34a">
+  <div class="chead"><span class="badge" style="background:#16a34a">CLEAN</span>
+    <code>legal-000012</code> <span class="muted">livelaw · article 1</span></div>
+  <div class="sent">Sections 29 and 30 recognise the participation of persons with disabilities in cultural, recreational and sporting activity, while sections 40 and 42 address accessibility standards, access to information and compliance with accessibility requirements.</div>
+  <pre class="graph">(c / contrast-01
+      :ARG1 (r / recognize-01
+            :ARG0 (a1 / and
+                  :op1 (p1 / provision
+                        :legal-level &quot;section&quot;
+                        :legal-name &quot;Section 29&quot;)
+                  :op2 (p2 / provision
+                        :legal-level &quot;section&quot;
+                        :legal-name &quot;Section 30&quot;))
+            :ARG1 (p3 / participate-01
+                  :ARG0 (p4 / person
+                        :ARG0-of (h / have-03
+                              :ARG1 (d / disability)))
+                  :ARG1 (a2 / and
+                        :op1 (act1 / activity
+                              :mod (c1 / culture))
+                        :op2 (act2 / activity
+                              :mod (r1 / recreation))
+                        :op3 (act3 / activity
+                              :mod (s / sport)))))
+      :ARG2 (a / address-01
+            :ARG0 (a3 / and
+                  :op1 (p5 / provision
+                        :legal-level &quot;section&quot;
+                        :legal-name &quot;Section 40&quot;)
+                  :op2 (p6 / provision
+                        :legal-level &quot;section&quot;
+                        :legal-name &quot;Section 42&quot;))
+            :ARG1 (a4 / and
+                  :op1 (s1 / standard
+                        :mod (a5 / accessibility))
+                  :op2 (a6 / access
+                        :ARG1 (i / information))
+                  :op3 (c2 / compliance
+                        :ARG1 (r2 / requirement
+                              :mod (a7 / accessibility))))))</pre>
+  <div class="wrong" style="border-color:#16a34a;background:#dcfce7">
+    <div class="wtitle" style="color:#16a34a">WHAT IS WRONG</div>
+    <div class="frag" style="border-color:#16a34a">no defect</div>
+    <div class="expl">No meaning-changing defect.</div>
+  </div>
+</section>
+
+<section class="case" style="border-left-color:#16a34a">
+  <div class="chead"><span class="badge" style="background:#16a34a">CLEAN</span>
+    <code>legal-000035</code> <span class="muted">livelaw · article 1</span></div>
+  <div class="sent">Union of India, the Supreme Court found that Rule 15 of the RPwD Rules, which used merely &quot;recommendatory&quot; language for accessibility compliance, was ultra vires to RPwD Act, and directed the government to frame genuinely mandatory rules instead.</div>
+  <pre class="graph">(f / find-01
+      :ARG0 (c / gov-entity
+            :legal-type &quot;court&quot;
+            :legal-name &quot;Supreme Court of India&quot;
+            :wiki &quot;Supreme_Court_of_India&quot;)
+      :ARG1 (a / and
+            :op1 (u / ultra-vires
+                  :ARG1 (p / provision
+                        :legal-name &quot;Rule 15&quot;
+                        :part-of (r / regulation
+                              :legal-name &quot;RPwD Rules&quot;
+                              :ARG0-of (u2 / use-01
+                                    :ARG1 (l / language
+                                          :mod &quot;recommendatory&quot;)
+                                    :ARG2 (c2 / comply-01
+                                          :ARG1 (a2 / access-01)))))
+                  :ARG2 (s / statute
+                        :legal-name &quot;RPwD Act&quot;
+                        :wiki &quot;Rights_of_Persons_with_Disabilities_Act_2016&quot;))
+            :op2 (d / direct-01
+                  :ARG0 c
+                  :ARG1 (g / gov-entity
+                        :legal-name &quot;Union of India&quot;)
+                  :ARG2 (f2 / frame-01
+                        :ARG1 (r2 / regulation
+                              :mod &quot;mandatory&quot;)))))</pre>
+  <div class="wrong" style="border-color:#16a34a;background:#dcfce7">
+    <div class="wtitle" style="color:#16a34a">WHAT IS WRONG</div>
+    <div class="frag" style="border-color:#16a34a">no defect</div>
+    <div class="expl">No meaning-changing defect.</div>
+  </div>
+</section>
+
+<section class="case" style="border-left-color:#16a34a">
+  <div class="chead"><span class="badge" style="background:#16a34a">CLEAN</span>
+    <code>legal-000269</code> <span class="muted">livelaw · article 6</span></div>
+  <div class="sent">One person detained during the protests, who asked not to be named, told me that they were picked up by the police near Mandi House and later left at Narela, on the northern edge of the city, roughly 40 kilometres away.</div>
+  <pre class="graph">(t / tell-01
+      :ARG0 (p / person
+            :quant 1
+            :ARG1-of (d / detain-01
+                  :time (pr / protest-01))
+            :ARG0-of (a / ask-02
+                  :ARG1 (n / name-01
+                        :polarity -
+                        :ARG1 p)))
+      :ARG1 (a2 / and
+            :op1 (p2 / pick-up-04
+                  :ARG0 (p3 / gov-entity
+                        :legal-name &quot;police&quot;)
+                  :ARG1 p
+                  :location (n2 / location
+                        :mod (n3 / near-02
+                              :ARG1 (b / building
+                                    :name &quot;Mandi House&quot;))))
+            :op2 (l / leave-11
+                  :ARG0 p
+                  :location (l2 / location
+                        :name &quot;Narela&quot;
+                        :part-of (e / edge
+                              :mod (n4 / north)
+                              :part-of (c / city))
+                        :distance (d2 / distance-quantity
+                              :quant 40
+                              :unit (k / kilometer)
+                              :mod (r / roughly)))
+                  :time (a3 / after
+                        :op1 p2)))
+      :ARG2 (i / i))</pre>
+  <div class="wrong" style="border-color:#16a34a;background:#dcfce7">
+    <div class="wtitle" style="color:#16a34a">WHAT IS WRONG</div>
+    <div class="frag" style="border-color:#16a34a">no defect</div>
+    <div class="expl">No meaning-changing defect.</div>
+  </div>
+</section>
+
+<section class="case" style="border-left-color:#16a34a">
+  <div class="chead"><span class="badge" style="background:#16a34a">CLEAN</span>
+    <code>legal-000421</code> <span class="muted">indiacorplaw · article 8</span></div>
+  <div class="sent">Effectively, Supreme Court of India found that the dropping of the write-down provisions from the final scheme created a legitimate expectation that AT-1 bonds will not be written down by RBI-appointed administrator.</div>
+  <pre class="graph">(f / find-02
+      :ARG0 (s / gov-entity :legal-name &quot;Supreme Court of India&quot;)
+      :ARG1 (c / create-01
+            :ARG0 (d / drop-05
+                  :ARG1 (p / provision
+                        :ARG1-of (w1 / write-down-08))
+                  :ARG2 (s2 / legal-instrument
+                        :mod (f2 / final)))
+            :ARG1 (e / expect-01
+                  :ARG1 (w2 / write-down-08
+                        :polarity -
+                        :ARG0 (a / gov-entity :legal-name &quot;RBI-appointed administrator&quot;)
+                        :ARG1 (b / legal-instrument :legal-name &quot;AT-1 bonds&quot;))
+                  :ARG1-of (l / legitimate-02)))
+      :ARG1-of (e2 / effective-04))</pre>
+  <div class="wrong" style="border-color:#16a34a;background:#dcfce7">
+    <div class="wtitle" style="color:#16a34a">WHAT IS WRONG</div>
+    <div class="frag" style="border-color:#16a34a">no defect</div>
+    <div class="expl">No meaning-changing defect.</div>
+  </div>
+</section>
+</div></body></html>

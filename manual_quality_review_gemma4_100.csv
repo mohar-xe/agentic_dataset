@@ -1,0 +1,97 @@
+id,sentence_id,source,article_id,verdict,issue,note
+legal-000002,2,livelaw,1,minor,attachment,"Relative clause split into an opportunity node with a negative provide-01 inverse; the object/beneficiary of the negative provide is missing, so the attachment is loose."
+legal-000005,5,livelaw,1,major,clause_omission,Drops the entire concessive clause 'While Indian law acknowledges and recognises the reinforcement of accessibility of entertainment to people with disabilities'; only the main 'fails to unveil' clause is graphed.
+legal-000012,12,livelaw,1,clean,,
+legal-000013,13,livelaw,1,clean,,
+legal-000023,23,livelaw,1,major,structural_role,Participial clause 'directing stakeholders...' is attached with :ARG1-of direct-01 while direct-01 also has an explicit :ARG1 stakeholder; direct-01 therefore has two ARG1 fillers and the court is lost as director. extend-01 also has two :ARG4 edges. Structurally non-standard despite passing the validator.
+legal-000025,25,livelaw,1,clean,,
+legal-000026,26,livelaw,1,major,causal_structure,Makes the 'were allowed entry after intervention' clause part of the cause of 'were stopped' (cause ARG0 is an :and of the aides' lack of tickets and the later allowance). The source coordinates two main events; it does not say the allowance caused the stop. 'instead-of-91' is non-standard.
+legal-000028,28,livelaw,1,minor,role_direction,"Second clause is tangled: 'resolution through any existing regulatory channel' is rendered as resolve-01 with channel as ARG0 (channel resolves), and the incident/require/substitute chain is awkward, though recoverable."
+legal-000032,32,livelaw,1,minor,role_direction,"result-01 has two ARG1 fillers: gap (via :ARG1-of) and implement-01. For 'gaps are not the result of poor implementation', implement should be the cause (ARG2 for result-01), not a second ARG1."
+legal-000035,35,livelaw,1,clean,,
+legal-000037,37,livelaw,1,major,clause_omission,Drops the conditional premise 'If this is true for accessibility rules in general'; only the consequent (the duties are open to the same objection) is represented.
+legal-000062,62,livelaw,1,clean,,
+legal-000066,66,livelaw,1,clean,,
+legal-000072,72,livelaw,1,minor,coordination,"Coordination 'monitoring and enforcement mechanisms' becomes :and(monitor-01, mechanism); the first conjunct loses 'mechanism'."
+legal-000073,73,livelaw,1,minor,role_direction,The 'which include...' relation is reversed: consequence is made :ARG2 of include-01 while the included list is ARG1. 'corrective decisions' is also rendered as decide-01 with correct-01 as ARG3.
+legal-000076,76,livelaw,2,clean,,
+legal-000077,77,livelaw,2,clean,,
+legal-000080,80,livelaw,2,clean,,
+legal-000086,86,livelaw,2,clean,,
+legal-000087,87,livelaw,2,clean,,
+legal-000090,90,livelaw,2,minor,attachment,"'objection mechanism' is rendered as mechanism :legal-defines object-01; legal-defines is the wrong relation (purpose/topic is intended), though the rest is good."
+legal-000091,91,livelaw,2,clean,,
+legal-000096,96,livelaw,2,clean,,
+legal-000112,112,livelaw,2,minor,encoding,Case name 'Elitecon...' is attached as :location; 'Karnataka appellate approach' is encoded as a provision modifying approach-01. The core 'followed the approach' is present.
+legal-000115,115,livelaw,2,clean,,
+legal-000130,130,livelaw,2,clean,,
+legal-000133,133,livelaw,2,clean,,
+legal-000144,144,livelaw,2,clean,,
+legal-000152,152,scobserver,3,clean,,
+legal-000158,158,scobserver,3,clean,,
+legal-000159,159,scobserver,3,clean,,
+legal-000163,163,scobserver,3,clean,,
+legal-000168,168,scobserver,3,clean,,
+legal-000179,179,livelaw,4,major,clause_omission,"Drops 'first woman' from all three historic-first descriptions, which is the sentence's central claim. Also attaches the 'offer a glimpse' clause as the ARG2/location of 'lie' instead of coordinating the two clauses."
+legal-000184,184,livelaw,4,clean,,
+legal-000190,190,livelaw,4,clean,,
+legal-000191,191,livelaw,4,major,clause_omission,"Drops the entire 'When Justice Leila Seth asked her only female colleague how she managed' clause, including the asking event and the reported question; only the colleague's blunt response and the rhetorical question remain."
+legal-000205,205,livelaw,4,clean,,
+legal-000206,206,livelaw,4,minor,role_direction,"include-01 has two ARG1 fillers: question (via :ARG1-of) and the list of questions. 'Questions ... including whether...' should make questions ARG0 of include, not ARG1."
+legal-000207,207,livelaw,4,clean,,
+legal-000208,208,livelaw,4,major,clause_omission,Drops the final relative clause 'who had made a genuine difference to his life'; the lawyer is left as a bare beneficiary with no predication about the difference made.
+legal-000221,221,livelaw,4,clean,,
+legal-000222,222,livelaw,4,clean,,
+legal-000227,227,livelaw,4,minor,role_direction,"'having lived a life...' is attached as a cause of dying (:ARG1-of cause-01), reversing the temporal/attendant relation. The rest of the graph is good."
+legal-000236,236,livelaw,4,clean,,
+legal-000255,255,scobserver,5,clean,,
+legal-000256,256,scobserver,5,clean,,
+legal-000269,269,livelaw,6,clean,,
+legal-000273,273,livelaw,6,clean,,
+legal-000284,284,livelaw,6,minor,predicate_misuse,'production before the nearest magistrate' contains a nonsensical render-01 inverse: produce-01 is ARG1 of render-01 and render-01's ARG0 is produce-01.
+legal-000286,286,livelaw,6,minor,rewrite_corruption,"Graph is semantically adequate, but the rewrite is corrupted: 'it added' became '2025 INSC 162 added', duplicating the citation and making the sentence ungrammatical."
+legal-000291,291,livelaw,6,clean,,
+legal-000293,293,livelaw,6,clean,,
+legal-000294,294,livelaw,6,clean,,
+legal-000320,320,livelaw,6,clean,,
+legal-000324,324,scobserver,7,clean,,
+legal-000336,336,scobserver,7,minor,entity_representation,"BLO is represented as a person who has the org role BLO (circular), and 'house-to-house' is a string :manner. The delegation/verification content is present."
+legal-000349,349,scobserver,7,minor,legal_typing,"'draft electoral rolls' is typed as notification; it is a document/list, not a notification. The graph is otherwise faithful."
+legal-000351,351,scobserver,7,minor,legal_typing,"SIR is typed as notification; it is a revision exercise, not a notification. The claim/arbitrary/violation structure is good."
+legal-000357,357,scobserver,7,clean,,
+legal-000365,365,scobserver,7,minor,legal_typing,SIR is typed as notification; the rewrite also drops 'Bihar' from 'Bihar SIR exercise'. Uphold/date/unanimity are good.
+legal-000368,368,scobserver,7,minor,legal_typing,SIR is typed as notification; the secure/mandate/free-and-fair structure is good.
+legal-000370,370,scobserver,7,clean,,
+legal-000394,394,indiacorplaw,8,clean,,
+legal-000395,395,indiacorplaw,8,clean,,
+legal-000399,399,indiacorplaw,8,minor,role_direction,"adopt-01 has two ARG0 fillers: approach (via :ARG0-of) and judiciary. 'approach adopted by the judiciary' should make approach ARG1 of adopt, not ARG0."
+legal-000401,401,indiacorplaw,8,clean,,
+legal-000403,403,indiacorplaw,8,clean,,
+legal-000406,406,indiacorplaw,8,clean,,
+legal-000409,409,indiacorplaw,8,clean,,
+legal-000414,414,indiacorplaw,8,clean,,
+legal-000418,418,indiacorplaw,8,minor,missing_content,"'AT-1 write-down provisions' loses 'write-down': provision is only :part-of AT-1 bonds, with no write-down predicate."
+legal-000421,421,indiacorplaw,8,clean,,
+legal-000430,430,indiacorplaw,8,clean,,
+legal-000433,433,indiacorplaw,8,clean,,
+legal-000434,434,indiacorplaw,8,minor,role_direction,"possess-01 has two ARG0 fillers: judgment (via :ARG0-of) and Supreme Court. ""Supreme Court's judgment"" should make judgment ARG1 of possess, not ARG0."
+legal-000437,437,scobserver,9,clean,,
+legal-000444,444,scobserver,9,minor,predicate_misuse,"'At the centre of the petition is Section 18' is rendered as petition-01 with Section 18 as ARG1, losing the copular/centre relation."
+legal-000451,451,scobserver,9,clean,,
+legal-000459,459,scobserver,9,clean,,
+legal-000460,460,scobserver,9,clean,,
+legal-000469,469,indiacorplaw,10,clean,,
+legal-000479,479,indiacorplaw,10,clean,,
+legal-000482,482,indiacorplaw,10,clean,,
+legal-000483,483,indiacorplaw,10,clean,,
+legal-000486,486,indiacorplaw,10,clean,,
+legal-000499,499,indiacorplaw,10,clean,,
+legal-000502,502,indiacorplaw,10,minor,role_direction,"fix-02 has two ARG1 fillers: order (via :ARG1-of) and seat. 'fixing the seat in a first procedural order' should make order a location/manner, not a second ARG1."
+legal-000525,525,scobserver,11,minor,legal_typing,Central Government is given :legal-type 'state-government'; that is the wrong government level. The rest of the discard/consider/deem structure is faithful.
+legal-000529,529,scobserver,12,clean,,
+legal-000538,538,scobserver,12,minor,legal_typing,CLAT is typed as a regulation; it is an entrance exam. The admission/entrance-exam structure is otherwise good.
+legal-000540,540,scobserver,12,clean,,
+legal-000544,544,scobserver,12,clean,,
+legal-000547,547,scobserver,12,clean,,
+legal-000560,560,indiacorplaw,13,minor,legal_typing,BRLM is typed as gov-entity; it is a manager/company. The submission/condition structure is otherwise good.
+legal-000561,561,indiacorplaw,13,clean,,
