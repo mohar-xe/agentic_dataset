@@ -25,3 +25,4 @@ legal-amr-precompute-spring = "legal_amr.precompute_spring:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
+include = ["legal_amr*"]
