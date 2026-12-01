@@ -255,6 +255,10 @@ def run_article(cfg: dict, corpus: Corpus, wiki: LiveWiki, sink: OutputSink,
 def run_article_mock(cfg, corpus, wiki, sink, log, article, base, spring):
     """Per-batch scripted clients so each batch sees real tool/ledger state."""
     from collections import Counter
+    # The mock replays SPRING graphs verbatim; the strict semantic lint is for
+    # real generations, not plumbing tests.
+    cfg = json.loads(json.dumps(cfg))
+    cfg.setdefault("agent", {})["enforce_lint"] = False
     if sink.is_done(article.id):
         return {"article_id": article.id, "skipped": True}
     ckpt = sink.load_checkpoint(article.id) or {}

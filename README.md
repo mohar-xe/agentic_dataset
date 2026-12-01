@@ -256,6 +256,27 @@ The pipeline is self-contained: core AMR validation, the Legal-AMR v1.1 schema
 checker, and all helpers live in this directory. The corpus is the India-only
 `data/india.db`; no file or module is imported from the older project.
 
+## Gold-15 evaluation
+
+`evals/gold15/` holds 15 reviewed cases (5 clean, 5 minor, 5 major) with
+corrected expected sentences and graphs, plus the deterministic checker for an
+off-machine run. The five clean cases are regression guards; the ten others
+target the failure families the prompt rules address.
+
+```bash
+# self-test: every expected row must pass core AMR, the legal schema and lint
+.venv/bin/python -m legal_amr.eval_gold
+
+# compare a run; similarity is a reference report for manual review
+.venv/bin/python -m legal_amr.eval_gold --pred /path/to/records.jsonl \
+  --json artifacts/analysis/gold15_run_report.json
+```
+
+The agent now returns a clause inventory (`clauses`) and a self-audit
+(`checks`) with every sentence, and `check_amr` enforces role cardinality,
+inverse-role collisions, subordinator coverage, legal-lexical licensing,
+meaning-critical words and rewrite integrity before a sentence is accepted.
+
 ## Plan drawing
 
 `artifacts/diagrams/agentic_amr_dataset_final.excalidraw` walks one real sentence through ten

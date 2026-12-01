@@ -138,6 +138,15 @@ SCHEMAS = [
                     "sentence": {"type": "string"},
                     "amr": {"type": "string"},
                     "edits": {"type": "array", "items": {"type": "object"}},
+                    "clauses": {
+                        "type": "array",
+                        "items": {"type": "object"},
+                        "description": "clause inventory used to build the graph",
+                    },
+                    "checks": {
+                        "type": "object",
+                        "description": "self-audit counts for the graph",
+                    },
                 },
                 "required": ["original", "sentence", "amr"],
             },
@@ -246,5 +255,8 @@ class ToolBox:
             return check_graph(
                 args.get("original", ""), args.get("sentence", ""),
                 args.get("amr", ""), args.get("edits") or [], self.cfg,
+                clauses=args.get("clauses") or None,
+                checks=args.get("checks") or None,
+                require_audit=True,
             )
         return {"error": f"unknown tool: {name}"}

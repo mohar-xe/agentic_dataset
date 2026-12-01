@@ -322,6 +322,8 @@ class ArticleAgent:
         resolved = str(item.get("sentence") or original)
         amr = item.get("amr")
         edits = item.get("edits") or []
+        clauses = item.get("clauses") or []
+        checks = item.get("checks") or {}
         if not isinstance(amr, str) or not amr.strip():
             return {"kind": "failed", "reason": "no_graph",
                     "errors": ["missing or empty amr"]}
@@ -329,7 +331,10 @@ class ArticleAgent:
         rewritten, _, edit_errors = apply_edits(original, edits, self.cfg)
         if rewritten is not None:
             resolved = rewritten
-        report = check_graph(original, resolved, amr, edits, self.cfg)
+        enforce = bool(self.cfg.get("agent", {}).get("enforce_lint", True))
+        report = check_graph(original, resolved, amr, edits, self.cfg,
+                             clauses=clauses, checks=checks,
+                             require_audit=enforce, enforce_lint=enforce)
         if not report["ok"]:
             joined = " ".join(edit_errors or report.get("errors") or [])
             if "no credible evidence" in joined:
@@ -359,6 +364,8 @@ class ArticleAgent:
             "amr": amr,
             "edits": report.get("edits") or [],
             "entities": item.get("entities") or [],
+            "clauses": clauses,
+            "checks": report.get("checks") or checks,
             "status": "ok",
             "base_amr": base_by_sid.get(sentence.id),
             "coverage": report.get("coverage"),

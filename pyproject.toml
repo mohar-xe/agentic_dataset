@@ -22,6 +22,7 @@ legal-amr-handover = "legal_amr.main:main"
 legal-amr-build-precomputed = "legal_amr.build_precomputed:main"
 legal-amr-make-india-db = "legal_amr.make_india_db:main"
 legal-amr-precompute-spring = "legal_amr.precompute_spring:main"
+legal-amr-eval-gold = "legal_amr.eval_gold:main"
 
 [tool.setuptools.packages.find]
 where = ["."]
