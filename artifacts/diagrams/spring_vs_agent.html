@@ -1,892 +1,984 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<title>SPRING vs AGENT</title><style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPRING vs AGENT</title>
+<style>
 *{box-sizing:border-box}
-body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#fff;color:#111;line-height:1.5}
-header{padding:20px 28px;border-bottom:1px solid #e5e7eb}
-h1{margin:0;font-size:22px}
-.legend{margin-top:8px;font-size:14px;color:#444}
-.legend .g,.legend .r{padding:1px 6px;border-radius:3px}
-.g{background:#dcfce7;color:#166534}
-.r{background:#fee2e2;color:#b91c1c}
-.role{color:#6b7280}
-h2{margin:28px 28px 10px;font-size:18px}
-.case{margin:14px 28px;border:1px solid #e5e7eb;border-left:5px solid #9ca3af;border-radius:10px;padding:14px 16px}
-.case.major{border-left-color:#dc2626}.case.minor{border-left-color:#d97706}.case.clean{border-left-color:#16a34a}
-.chead{display:flex;gap:9px;flex-wrap:wrap;align-items:center;font-size:13px;margin-bottom:8px}
-.badge{padding:2px 9px;border-radius:999px;color:#fff;font-weight:700;font-size:11px}
-.badge.major{background:#dc2626}.badge.minor{background:#d97706}.badge.clean{background:#16a34a}
-.muted{color:#6b7280}
-code{background:#f3f4f6;padding:1px 5px;border-radius:4px;font-size:12px}
-.sent{margin:6px 0;padding:8px 10px;background:#f9fafb;border:1px solid #eee;border-radius:8px;font-size:14px}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
-@media(max-width:1000px){.cols{grid-template-columns:1fr}}
-.panel{border:1px solid #e5e7eb;border-radius:8px;overflow:hidden}
-.panel h3{margin:0;padding:7px 11px;font-size:12px;background:#f3f4f6;border-bottom:1px solid #e5e7eb;letter-spacing:.03em}
-pre{margin:0;padding:11px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.55;
-    white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;overflow:visible;max-height:none}
-.ln{display:block}
-.defect{display:block;border:1px dashed #dc2626;border-radius:4px;padding:0 2px;margin:0 -2px;background:#fee2e2}
-</style></head><body>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:#fff;color:#111;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 20px 64px}
+h1{font-size:20px;margin:0 0 4px}
+.note{color:#666;font-size:14px;margin:0}
+h2{font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#555;margin:40px 0 0;padding-bottom:6px;border-bottom:1px solid #ddd}
+.case{padding:18px 0 12px;border-bottom:1px solid #eee}
+.chead{font-size:13px;color:#666;margin:0 0 10px}
+.chead code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:#111}
+.sent{font-size:15px;margin:0 0 14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+.label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#888;margin:0 0 6px}
+pre{margin:0;padding:12px;background:#f7f7f7;border-radius:6px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;line-height:1.55;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
 <header>
-<h1>SPRING (left) vs AGENT (right)</h1>
-<div class="legend">Full graphs, nothing removed. <span class="g">green</span> = kept from SPRING, or recovered/added by agent.
-<span class="r">red</span> = in SPRING but not in agent (lost), or corrupted. Red dashed box = known error.
-Cases are the 15 in <code>gemma4_31b_quality_audit.excalidraw</code>.</div>
+<h1>SPRING vs AGENT</h1>
+<p class="note">Full AMR graphs, nothing removed &mdash; SPRING on the left, agent on the right. The 15 cases of <code>gemma4_31b_quality_audit.excalidraw</code>, grouped MAJOR / MINOR / CLEAN.</p>
 </header>
+
 <h2>MAJOR</h2>
 
-<section class="case major" id="legal-000005">
-  <div class="chead"><span class="badge major">MAJOR</span> <code>legal-000005</code>
-    <span class="muted">livelaw · article 1 · Equal Access To Joy: Disability And Right To Entertainment</span></div>
-  <div class="sent">While Indian law acknowledges and recognises the reinforcement of accessibility of entertainment to people with disabilities, it fails to unveil the differentiation between physical accessibility and entertainment accessibility.</div>
+<section class="case" id="legal-000005">
+
+  <p class="chead"><code>legal-000005</code> &middot; livelaw · article 1 · Equal Access To Joy: Disability And Right To Entertainment</p>
+
+  <p class="sent">While Indian law acknowledges and recognises the reinforcement of accessibility of entertainment to people with disabilities, it fails to unveil the differentiation between physical accessibility and entertainment accessibility.</p>
+
   <div class="cols">
-    <div class="panel"><h3>SPRING</h3><pre><span class="ln">(z1 / <span class="g">fail-01</span></span>
-<span class="ln">      <span class="role">:ARG1</span> (z2 / <span class="r">law</span></span>
-<span class="ln">            <span class="role">:mod</span> (z3 / <span class="r">country</span></span>
-<span class="ln">                  <span class="role">:name</span> (z4 / <span class="r">name</span></span>
-<span class="ln">                        <span class="role">:op1</span> <span class="g">&quot;India&quot;</span>)))</span>
-<span class="ln">      <span class="role">:ARG2</span> (z5 / <span class="g">unveil-01</span></span>
-<span class="ln">            <span class="role">:ARG0</span> z2</span>
-<span class="ln">            <span class="role">:ARG1</span> (z6 / <span class="g">distinguish-01</span></span>
-<span class="ln">                  <span class="role">:ARG0</span> z2</span>
-<span class="ln">                  <span class="role">:ARG1</span> (z7 / <span class="g">possible-01</span></span>
-<span class="ln">                        <span class="role">:ARG1</span> (z8 / <span class="g">access-01</span></span>
-<span class="ln">                              <span class="role">:ARG1</span> (z9 / <span class="g">physical</span>)))</span>
-<span class="ln">                  <span class="role">:ARG2</span> (z10 / <span class="g">possible-01</span></span>
-<span class="ln">                        <span class="role">:ARG1</span> (z11 / <span class="g">access-01</span></span>
-<span class="ln">                              <span class="role">:ARG1</span> (z12 / <span class="g">entertain-01</span>))))))</span></pre></div>
-    <div class="panel"><h3>AGENT</h3><pre><span class="ln">(f / <span class="g">fail-01</span></span>
-<span class="ln">      <span class="role">:ARG0</span> (l / <span class="g">statute</span></span>
-<span class="ln">            <span class="role">:legal-jurisdiction</span> <span class="g">&quot;India&quot;</span>)</span>
-<span class="ln">      <span class="role">:ARG1</span> (u / <span class="g">unveil-01</span></span>
-<span class="ln">            <span class="role">:ARG0</span> l</span>
-<span class="ln">            <span class="role">:ARG1</span> (d / <span class="g">differentiate-01</span></span>
-<span class="ln">                  <span class="role">:ARG1</span> (a1 / <span class="g">accessibility</span></span>
-<span class="ln">                        <span class="role">:mod</span> (p / <span class="g">physical</span>))</span>
-<span class="ln">                  <span class="role">:ARG2</span> (a2 / <span class="g">accessibility</span></span>
-<span class="ln">                        <span class="role">:mod</span> (e / <span class="g">entertainment</span>)))))</span></pre></div>
+
+    <div><p class="label">SPRING</p><pre>(z1 / fail-01
+      :ARG1 (z2 / law
+            :mod (z3 / country
+                  :name (z4 / name
+                        :op1 &quot;India&quot;)))
+      :ARG2 (z5 / unveil-01
+            :ARG0 z2
+            :ARG1 (z6 / distinguish-01
+                  :ARG0 z2
+                  :ARG1 (z7 / possible-01
+                        :ARG1 (z8 / access-01
+                              :ARG1 (z9 / physical)))
+                  :ARG2 (z10 / possible-01
+                        :ARG1 (z11 / access-01
+                              :ARG1 (z12 / entertain-01))))))</pre></div>
+
+    <div><p class="label">AGENT</p><pre>(f / fail-01
+      :ARG0 (l / statute
+            :legal-jurisdiction &quot;India&quot;)
+      :ARG1 (u / unveil-01
+            :ARG0 l
+            :ARG1 (d / differentiate-01
+                  :ARG1 (a1 / accessibility
+                        :mod (p / physical))
+                  :ARG2 (a2 / accessibility
+                        :mod (e / entertainment)))))</pre></div>
+
   </div>
+
 </section>
 
-<section class="case major" id="legal-000023">
-  <div class="chead"><span class="badge major">MAJOR</span> <code>legal-000023</code>
-    <span class="muted">livelaw · article 1 · Equal Access To Joy: Disability And Right To Entertainment</span></div>
-  <div class="sent">the Delhi High Court has since treated the grievance as extending beyond a single film to the broader question of accessibility in cinema, directing stakeholders to arrive at a workable resolution.</div>
+<section class="case" id="legal-000023">
+
+  <p class="chead"><code>legal-000023</code> &middot; livelaw · article 1 · Equal Access To Joy: Disability And Right To Entertainment</p>
+
+  <p class="sent">the Delhi High Court has since treated the grievance as extending beyond a single film to the broader question of accessibility in cinema, directing stakeholders to arrive at a workable resolution.</p>
+
   <div class="cols">
-    <div class="panel"><h3>SPRING</h3><pre><span class="ln">(z1 / <span class="r">and</span></span>
-<span class="ln">      <span class="role">:op1</span> (z2 / <span class="g">treat-01</span></span>
-<span class="ln">            <span class="role">:ARG0</span> (z3 / <span class="r">government-organization</span></span>
-<span class="ln">                  <span class="role">:name</span> (z4 / <span class="g">name</span></span>
-<span class="ln">                        <span class="role">:op1</span> <span class="g">&quot;Court&quot;</span>))</span>
-<span class="ln">            <span class="role">:ARG1</span> (z5 / <span class="g">complain-01</span>)</span>
-<span class="ln">            <span class="role">:ARG2</span> (z6 / <span class="g">extend-01</span></span>
-<span class="ln">                  <span class="role">:ARG1</span> z5</span>
-<span class="defect">                  <span class="role">:ARG4</span> (z7 / <span class="g">beyond</span></span>
-<span class="ln">                        <span class="role">:op1</span> (z8 / <span class="g">film</span></span>
-<span class="ln">                              <span class="role">:ARG1-of</span> (z9 / <span class="g">single-02</span>)))</span>
-<span class="defect">                  <span class="role">:ARG4</span> (z10 / <span class="g">question-01</span></span>
-<span class="ln">                        <span class="role">:ARG1</span> (z11 / <span class="g">access-01</span></span>
-<span class="ln">                              <span class="role">:ARG1</span> (z12 / <span class="g">cinema</span>)</span>
-<span class="ln">                              <span class="role">:ARG1-of</span> (z13 / <span class="g">possible-01</span>))</span>
-<span class="ln">                        <span class="role">:ARG1-of</span> (z14 / <span class="r">have-degree-91</span></span>
-<span class="ln">                              <span class="role">:ARG2</span> (z15 / <span class="g">broad-02</span></span>
-<span class="ln">                                    <span class="role">:ARG1</span> z10)</span>
-<span class="ln">                              <span class="role">:ARG3</span> (z16 / <span class="r">more</span>)))))</span>
-<span class="ln">      <span class="role">:time</span> (z17 / <span class="g">since</span>))</span></pre></div>
-    <div class="panel"><h3>AGENT</h3><pre><span class="ln">(t / <span class="g">treat-01</span></span>
-<span class="ln">      <span class="role">:ARG0</span> (c / <span class="g">gov-entity</span> <span class="role">:legal-name</span> <span class="g">&quot;Delhi High Court&quot;</span>)</span>
-<span class="ln">      <span class="role">:ARG1</span> (g / <span class="g">grievance</span>)</span>
-<span class="ln">      <span class="role">:ARG2</span> (e / <span class="g">extend-01</span></span>
-<span class="ln">            <span class="role">:ARG1</span> g</span>
-<span class="defect">            <span class="role">:ARG4</span> (b / <span class="g">beyond</span></span>
-<span class="ln">                  <span class="role">:op1</span> (f / <span class="g">film</span></span>
-<span class="ln">                        <span class="role">:mod</span> (s / <span class="g">single</span>)))</span>
-<span class="defect">            <span class="role">:ARG4</span> (q / <span class="g">question</span></span>
-<span class="ln">                  <span class="role">:mod</span> (b2 / <span class="g">broad</span>)</span>
-<span class="ln">                  <span class="role">:ARG1</span> (a / <span class="g">accessibility</span></span>
-<span class="ln">                        <span class="role">:location</span> (c2 / <span class="g">cinema</span>))))</span>
-<span class="ln">      <span class="role">:time</span> (s2 / <span class="g">since</span>)</span>
-<span class="ln">      <span class="role">:ARG1-of</span> (d / <span class="g">direct-01</span></span>
-<span class="defect">            <span class="role">:ARG1</span> (s3 / <span class="g">stakeholder</span>)</span>
-<span class="ln">            <span class="role">:ARG2</span> (a2 / <span class="g">arrive-01</span></span>
-<span class="ln">                  <span class="role">:ARG1</span> (r / <span class="g">resolution</span></span>
-<span class="ln">                        <span class="role">:mod</span> (w / <span class="g">workable</span>)))))</span></pre></div>
+
+    <div><p class="label">SPRING</p><pre>(z1 / and
+      :op1 (z2 / treat-01
+            :ARG0 (z3 / government-organization
+                  :name (z4 / name
+                        :op1 &quot;Court&quot;))
+            :ARG1 (z5 / complain-01)
+            :ARG2 (z6 / extend-01
+                  :ARG1 z5
+                  :ARG4 (z7 / beyond
+                        :op1 (z8 / film
+                              :ARG1-of (z9 / single-02)))
+                  :ARG4 (z10 / question-01
+                        :ARG1 (z11 / access-01
+                              :ARG1 (z12 / cinema)
+                              :ARG1-of (z13 / possible-01))
+                        :ARG1-of (z14 / have-degree-91
+                              :ARG2 (z15 / broad-02
+                                    :ARG1 z10)
+                              :ARG3 (z16 / more)))))
+      :time (z17 / since))</pre></div>
+
+    <div><p class="label">AGENT</p><pre>(t / treat-01
+      :ARG0 (c / gov-entity :legal-name &quot;Delhi High Court&quot;)
+      :ARG1 (g / grievance)
+      :ARG2 (e / extend-01
+            :ARG1 g
+            :ARG4 (b / beyond
+                  :op1 (f / film
+                        :mod (s / single)))
+            :ARG4 (q / question
+                  :mod (b2 / broad)
+                  :ARG1 (a / accessibility
+                        :location (c2 / cinema))))
+      :time (s2 / since)
+      :ARG1-of (d / direct-01
+            :ARG1 (s3 / stakeholder)
+            :ARG2 (a2 / arrive-01
+                  :ARG1 (r / resolution
+                        :mod (w / workable)))))</pre></div>
+
   </div>
+
 </section>
 
-<section class="case major" id="legal-000026">
-  <div class="chead"><span class="badge major">MAJOR</span> <code>legal-000026</code>
-    <span class="muted">livelaw · article 1 · Equal Access To Joy: Disability And Right To Entertainment</span></div>
-  <div class="sent">In January 2023, two visually impaired spectators were stopped from entering Holkar Stadium in Indore because their accompanying aides did not possess separate tickets, and were allowed entry only after intervention by senior police officials, rather than as a matter of established right.</div>
+<section class="case" id="legal-000026">
+
+  <p class="chead"><code>legal-000026</code> &middot; livelaw · article 1 · Equal Access To Joy: Disability And Right To Entertainment</p>
+
+  <p class="sent">In January 2023, two visually impaired spectators were stopped from entering Holkar Stadium in Indore because their accompanying aides did not possess separate tickets, and were allowed entry only after intervention by senior police officials, rather than as a matter of established right.</p>
+
   <div class="cols">
-    <div class="panel"><h3>SPRING</h3><pre><span class="ln">(z1 / <span class="g">stop-01</span></span>
-<span class="ln">      <span class="role">:ARG1</span> (z2 / <span class="g">enter-01</span></span>
-<span class="ln">            <span class="role">:ARG0</span> (z3 / <span class="g">spectator</span></span>
-<span class="ln">                  <span class="role">:quant</span> <span class="g">2</span></span>
-<span class="ln">                  <span class="role">:ARG1-of</span> (z4 / <span class="g">impair-01</span></span>
-<span class="ln">                        <span class="role">:ARG0</span> (z5 / <span class="r">blind-02</span></span>
-<span class="ln">                              <span class="role">:ARG1</span> z3</span>
-<span class="ln">                              <span class="role">:ARG2</span> (z6 / <span class="g">see-01</span>))))</span>
-<span class="ln">            <span class="role">:ARG1</span> (z7 / <span class="g">stadium</span></span>
-<span class="ln">                  <span class="role">:name</span> (z8 / <span class="g">name</span></span>
-<span class="ln">                        <span class="role">:op1</span> <span class="g">&quot;Holkar&quot;</span></span>
-<span class="ln">                        <span class="role">:op2</span> <span class="g">&quot;Stadium&quot;</span>)</span>
-<span class="ln">                  <span class="role">:location</span> (z9 / <span class="g">city</span></span>
-<span class="ln">                        <span class="role">:name</span> (z10 / <span class="g">name</span></span>
-<span class="ln">                              <span class="role">:op1</span> <span class="g">&quot;Indore&quot;</span>))))</span>
-<span class="defect">      <span class="role">:ARG1-of</span> (z11 / <span class="g">cause-01</span></span>
-<span class="ln">            <span class="role">:ARG0</span> (z12 / <span class="g">and</span></span>
-<span class="ln">                  <span class="role">:op1</span> (z13 / <span class="g">possess-01</span></span>
-<span class="ln">                        <span class="role">:polarity</span> -</span>
-<span class="ln">                        <span class="role">:ARG0</span> (z14 / <span class="g">person</span></span>
-<span class="ln">                              <span class="role">:ARG0-of</span> (z15 / <span class="g">accompany-01</span></span>
-<span class="ln">                                    <span class="role">:ARG1</span> z3))</span>
-<span class="ln">                        <span class="role">:ARG1</span> (z16 / <span class="g">ticket</span></span>
-<span class="ln">                              <span class="role">:ARG1-of</span> (z17 / <span class="g">separate-02</span>)))</span>
-<span class="defect">                  <span class="role">:op2</span> (z18 / <span class="g">allow-01</span></span>
-<span class="ln">                        <span class="role">:ARG1</span> (z19 / <span class="g">enter-01</span></span>
-<span class="ln">                              <span class="role">:ARG0</span> z3)</span>
-<span class="ln">                        <span class="role">:time</span> (z20 / <span class="g">after</span></span>
-<span class="ln">                              <span class="role">:op1</span> (z21 / <span class="g">intervene-01</span></span>
-<span class="ln">                                    <span class="role">:ARG0</span> (z22 / <span class="g">person</span></span>
-<span class="ln">                                          <span class="role">:ARG0-of</span> (z23 / <span class="g">have-org-role-91</span></span>
-<span class="ln">                                                <span class="role">:ARG1</span> (z24 / <span class="g">police</span>)</span>
-<span class="ln">                                                <span class="role">:ARG2</span> (z25 / <span class="g">official</span></span>
-<span class="ln">                                                      <span class="role">:mod</span> (z26 / <span class="g">senior</span>)))))</span>
-<span class="ln">                              <span class="role">:mod</span> (z27 / <span class="g">only</span>))</span>
-<span class="ln">                        <span class="role">:ARG1-of</span> (z28 / <span class="g">instead-of-91</span></span>
-<span class="ln">                              <span class="role">:ARG2</span> (z29 / <span class="g">matter</span></span>
-<span class="ln">                                    <span class="role">:topic</span> (z30 / <span class="g">right-05</span></span>
-<span class="ln">                                          <span class="role">:ARG1-of</span> (z31 / <span class="g">establish-01</span>)))))))</span>
-<span class="ln">      <span class="role">:time</span> (z32 / <span class="g">date-entity</span></span>
-<span class="ln">            <span class="role">:month</span> <span class="g">1</span></span>
-<span class="ln">            <span class="role">:day</span> <span class="r">23</span></span>
-<span class="ln">            <span class="role">:year</span> <span class="r">2002</span>))</span></pre></div>
-    <div class="panel"><h3>AGENT</h3><pre><span class="ln">(s / <span class="g">stop-01</span></span>
-<span class="ln">      <span class="role">:ARG1</span> (e / <span class="g">enter-01</span></span>
-<span class="ln">            <span class="role">:ARG0</span> (p / <span class="g">person</span></span>
-<span class="ln">                  <span class="role">:quant</span> <span class="g">2</span></span>
-<span class="ln">                  <span class="role">:mod</span> (v / <span class="g">visually-impaired</span>)</span>
-<span class="ln">                  <span class="role">:ARG1-of</span> (s2 / <span class="g">spectator</span>))</span>
-<span class="ln">            <span class="role">:ARG1</span> (st / <span class="g">stadium</span></span>
-<span class="ln">                  <span class="role">:legal-name</span> <span class="g">&quot;Holkar Stadium&quot;</span></span>
-<span class="ln">                  <span class="role">:location</span> (c / <span class="g">city</span></span>
-<span class="ln">                        <span class="role">:name</span> <span class="g">&quot;Indore&quot;</span>)))</span>
-<span class="ln">      <span class="role">:time</span> (d / <span class="g">date-entity</span></span>
-<span class="ln">            <span class="role">:month</span> <span class="g">1</span></span>
-<span class="ln">            <span class="role">:year</span> <span class="g">2023</span>)</span>
-<span class="defect">      <span class="role">:ARG1-of</span> (c2 / <span class="g">cause-01</span></span>
-<span class="ln">            <span class="role">:ARG0</span> (a / <span class="g">and</span></span>
-<span class="ln">                  <span class="role">:op1</span> (p2 / <span class="g">possess-01</span></span>
-<span class="ln">                        <span class="role">:polarity</span> -</span>
-<span class="ln">                        <span class="role">:ARG0</span> (a2 / <span class="g">aide</span></span>
-<span class="ln">                              <span class="role">:ARG1-of</span> (a3 / <span class="g">accompany-01</span></span>
-<span class="ln">                                    <span class="role">:ARG1</span> p))</span>
-<span class="ln">                        <span class="role">:ARG1</span> (t / <span class="g">ticket</span></span>
-<span class="ln">                              <span class="role">:mod</span> (s3 / <span class="g">separate</span>)))</span>
-<span class="defect">                  <span class="role">:op2</span> (a4 / <span class="g">allow-01</span></span>
-<span class="ln">                        <span class="role">:ARG1</span> (e2 / <span class="g">enter-01</span></span>
-<span class="ln">                              <span class="role">:ARG0</span> p)</span>
-<span class="ln">                        <span class="role">:time</span> (a5 / <span class="g">after</span></span>
-<span class="ln">                              <span class="role">:op1</span> (i / <span class="g">intervene-01</span></span>
-<span class="ln">                                    <span class="role">:ARG0</span> (o / <span class="g">official</span></span>
-<span class="ln">                                          <span class="role">:mod</span> (s4 / <span class="g">senior</span>)</span>
-<span class="ln">                                          <span class="role">:ARG1-of</span> (p3 / <span class="g">police</span>)))</span>
-<span class="ln">                              <span class="role">:mod</span> (o2 / <span class="g">only</span>))</span>
-<span class="ln">                        <span class="role">:ARG1-of</span> (i2 / <span class="g">instead-of-91</span></span>
-<span class="ln">                              <span class="role">:ARG2</span> (m / <span class="g">matter</span></span>
-<span class="ln">                                    <span class="role">:topic</span> (r / <span class="g">right</span></span>
-<span class="ln">                                          <span class="role">:ARG1-of</span> (e3 / <span class="g">establish-01</span>))))))))</span></pre></div>
+
+    <div><p class="label">SPRING</p><pre>(z1 / stop-01
+      :ARG1 (z2 / enter-01
+            :ARG0 (z3 / spectator
+                  :quant 2
+                  :ARG1-of (z4 / impair-01
+                        :ARG0 (z5 / blind-02
+                              :ARG1 z3
+                              :ARG2 (z6 / see-01))))
+            :ARG1 (z7 / stadium
+                  :name (z8 / name
+                        :op1 &quot;Holkar&quot;
+                        :op2 &quot;Stadium&quot;)
+                  :location (z9 / city
+                        :name (z10 / name
+                              :op1 &quot;Indore&quot;))))
+      :ARG1-of (z11 / cause-01
+            :ARG0 (z12 / and
+                  :op1 (z13 / possess-01
+                        :polarity -
+                        :ARG0 (z14 / person
+                              :ARG0-of (z15 / accompany-01
+                                    :ARG1 z3))
+                        :ARG1 (z16 / ticket
+                              :ARG1-of (z17 / separate-02)))
+                  :op2 (z18 / allow-01
+                        :ARG1 (z19 / enter-01
+                              :ARG0 z3)
+                        :time (z20 / after
+                              :op1 (z21 / intervene-01
+                                    :ARG0 (z22 / person
+                                          :ARG0-of (z23 / have-org-role-91
+                                                :ARG1 (z24 / police)
+                                                :ARG2 (z25 / official
+                                                      :mod (z26 / senior)))))
+                              :mod (z27 / only))
+                        :ARG1-of (z28 / instead-of-91
+                              :ARG2 (z29 / matter
+                                    :topic (z30 / right-05
+                                          :ARG1-of (z31 / establish-01)))))))
+      :time (z32 / date-entity
+            :month 1
+            :day 23
+            :year 2002))</pre></div>
+
+    <div><p class="label">AGENT</p><pre>(s / stop-01
+      :ARG1 (e / enter-01
+            :ARG0 (p / person
+                  :quant 2
+                  :mod (v / visually-impaired)
+                  :ARG1-of (s2 / spectator))
+            :ARG1 (st / stadium
+                  :legal-name &quot;Holkar Stadium&quot;
+                  :location (c / city
+                        :name &quot;Indore&quot;)))
+      :time (d / date-entity
+            :month 1
+            :year 2023)
+      :ARG1-of (c2 / cause-01
+            :ARG0 (a / and
+                  :op1 (p2 / possess-01
+                        :polarity -
+                        :ARG0 (a2 / aide
+                              :ARG1-of (a3 / accompany-01
+                                    :ARG1 p))
+                        :ARG1 (t / ticket
+                              :mod (s3 / separate)))
+                  :op2 (a4 / allow-01
+                        :ARG1 (e2 / enter-01
+                              :ARG0 p)
+                        :time (a5 / after
+                              :op1 (i / intervene-01
+                                    :ARG0 (o / official
+                                          :mod (s4 / senior)
+                                          :ARG1-of (p3 / police)))
+                              :mod (o2 / only))
+                        :ARG1-of (i2 / instead-of-91
+                              :ARG2 (m / matter
+                                    :topic (r / right
+                                          :ARG1-of (e3 / establish-01))))))))</pre></div>
+
   </div>
+
 </section>
 
-<section class="case major" id="legal-000037">
-  <div class="chead"><span class="badge major">MAJOR</span> <code>legal-000037</code>
-    <span class="muted">livelaw · article 1 · Equal Access To Joy: Disability And Right To Entertainment</span></div>
-  <div class="sent">If this is true for accessibility rules in general, the entertainment specific duties under Sections 29 and 30, framed in similarly soft language and never tested this way, are open to the same objection.</div>
+<section class="case" id="legal-000037">
+
+  <p class="chead"><code>legal-000037</code> &middot; livelaw · article 1 · Equal Access To Joy: Disability And Right To Entertainment</p>
+
+  <p class="sent">If this is true for accessibility rules in general, the entertainment specific duties under Sections 29 and 30, framed in similarly soft language and never tested this way, are open to the same objection.</p>
+
   <div class="cols">
-    <div class="panel"><h3>SPRING</h3><pre><span class="ln">(z1 / <span class="g">open-07</span></span>
-<span class="ln">      <span class="role">:ARG1</span> (z2 / <span class="g">duty</span></span>
-<span class="ln">            <span class="role">:topic</span> (z3 / <span class="g">entertain-01</span>)</span>
-<span class="ln">            <span class="role">:ARG1-of</span> (z4 / <span class="g">specific-02</span>)</span>
-<span class="ln">            <span class="role">:ARG1-of</span> (z5 / <span class="g">frame-03</span></span>
-<span class="ln">                  <span class="role">:ARG2</span> (z6 / <span class="g">language</span></span>
-<span class="ln">                        <span class="role">:ARG1-of</span> (z7 / <span class="g">soft-02</span></span>
-<span class="ln">                              <span class="role">:ARG1-of</span> (z8 / <span class="g">resemble-01</span>))))</span>
-<span class="ln">            <span class="role">:ARG1-of</span> (z9 / <span class="g">test-01</span></span>
-<span class="ln">                  <span class="role">:polarity</span> -</span>
-<span class="ln">                  <span class="role">:time</span> (z10 / <span class="g">ever</span>)</span>
-<span class="ln">                  <span class="role">:manner</span> (z11 / <span class="r">way</span></span>
-<span class="ln">                        <span class="role">:mod</span> (z12 / <span class="r">this</span>)))</span>
-<span class="defect">            <span class="role">:prep-under</span> (z13 / <span class="r">and</span></span>
-<span class="ln">                  <span class="role">:op1</span> (z14 / <span class="g">section</span></span>
-<span class="defect">                        <span class="role">:mod</span> <span class="g">29</span>)</span>
-<span class="ln">                  <span class="role">:op2</span> (z15 / <span class="g">section</span></span>
-<span class="defect">                        <span class="role">:mod</span> <span class="g">30</span>))))</span></pre></div>
-    <div class="panel"><h3>AGENT</h3><pre><span class="ln">(o / <span class="g">open-07</span></span>
-<span class="ln">      <span class="role">:ARG1</span> (d / <span class="g">duty</span></span>
-<span class="ln">            <span class="role">:legal-name</span> <span class="g">&quot;entertainment specific duties&quot;</span></span>
-<span class="ln">            <span class="role">:part-of</span> (p / <span class="g">provision</span> <span class="role">:legal-level</span> <span class="g">&quot;section&quot;</span> <span class="role">:legal-name</span> <span class="g">&quot;Section 29&quot;</span>)</span>
-<span class="ln">            <span class="role">:part-of</span> (p2 / <span class="g">provision</span> <span class="role">:legal-level</span> <span class="g">&quot;section&quot;</span> <span class="role">:legal-name</span> <span class="g">&quot;Section 30&quot;</span>)</span>
-<span class="ln">            <span class="role">:ARG1-of</span> (f / <span class="g">frame-03</span></span>
-<span class="ln">                  <span class="role">:ARG2</span> (l / <span class="g">language</span></span>
-<span class="ln">                        <span class="role">:mod</span> (s / <span class="g">soft-02</span>)))</span>
-<span class="ln">            <span class="role">:ARG1-of</span> (t / <span class="g">test-01</span></span>
-<span class="ln">                  <span class="role">:polarity</span> -</span>
-<span class="ln">                  <span class="role">:time</span> (e / <span class="g">ever</span>)))</span>
-<span class="ln">      <span class="role">:ARG2</span> (o2 / <span class="g">objection</span>))</span></pre></div>
+
+    <div><p class="label">SPRING</p><pre>(z1 / open-07
+      :ARG1 (z2 / duty
+            :topic (z3 / entertain-01)
+            :ARG1-of (z4 / specific-02)
+            :ARG1-of (z5 / frame-03
+                  :ARG2 (z6 / language
+                        :ARG1-of (z7 / soft-02
+                              :ARG1-of (z8 / resemble-01))))
+            :ARG1-of (z9 / test-01
+                  :polarity -
+                  :time (z10 / ever)
+                  :manner (z11 / way
+                        :mod (z12 / this)))
+            :prep-under (z13 / and
+                  :op1 (z14 / section
+                        :mod 29)
+                  :op2 (z15 / section
+                        :mod 30))))</pre></div>
+
+    <div><p class="label">AGENT</p><pre>(o / open-07
+      :ARG1 (d / duty
+            :legal-name &quot;entertainment specific duties&quot;
+            :part-of (p / provision :legal-level &quot;section&quot; :legal-name &quot;Section 29&quot;)
+            :part-of (p2 / provision :legal-level &quot;section&quot; :legal-name &quot;Section 30&quot;)
+            :ARG1-of (f / frame-03
+                  :ARG2 (l / language
+                        :mod (s / soft-02)))
+            :ARG1-of (t / test-01
+                  :polarity -
+                  :time (e / ever)))
+      :ARG2 (o2 / objection))</pre></div>
+
   </div>
+
 </section>
 
-<section class="case major" id="legal-000179">
-  <div class="chead"><span class="badge major">MAJOR</span> <code>legal-000179</code>
-    <span class="muted">livelaw · article 4 · Remembering Justice Leila Seth At 96</span></div>
-  <div class="sent">Justice Leila Seth is rightly remembered as the first woman to be designated a Senior Advocate by the Supreme Court, the first woman judge of the Delhi High Court and the first woman to become Chief Justice of a State High Court in India, but beyond these historic firsts lie two rather unusual stories; bats in a makeshift toilet at The Hon&#x27;ble High Court of Judicature at Patna and a grateful litigant who called her “Leila Babu” together both these occurrences offer a glimpse of the woman behind the milestones and the profession she helped change.</div>
+<section class="case" id="legal-000179">
+
+  <p class="chead"><code>legal-000179</code> &middot; livelaw · article 4 · Remembering Justice Leila Seth At 96</p>
+
+  <p class="sent">Justice Leila Seth is rightly remembered as the first woman to be designated a Senior Advocate by the Supreme Court, the first woman judge of the Delhi High Court and the first woman to become Chief Justice of a State High Court in India, but beyond these historic firsts lie two rather unusual stories; bats in a makeshift toilet at The Hon&#x27;ble High Court of Judicature at Patna and a grateful litigant who called her “Leila Babu” together both these occurrences offer a glimpse of the woman behind the milestones and the profession she helped change.</p>
+
   <div class="cols">
-    <div class="panel"><h3>SPRING</h3><pre><span class="ln">(z1 / <span class="g">contrast-01</span></span>
-<span class="ln">      <span class="role">:ARG1</span> (z2 / <span class="g">remember-01</span></span>
-<span class="ln">            <span class="role">:ARG1</span> (z3 / <span class="g">person</span></span>
-<span class="ln">                  <span class="role">:name</span> (z4 / <span class="g">name</span></span>
-<span class="ln">                        <span class="role">:op1</span> <span class="g">&quot;Justice&quot;</span></span>
-<span class="ln">                        <span class="role">:op2</span> <span class="g">&quot;Seth&quot;</span>))</span>
-<span class="ln">            <span class="role">:ARG2</span> (z5 / <span class="g">and</span></span>
-<span class="ln">                  <span class="role">:op1</span> (z6 / <span class="r">woman</span></span>
-<span class="ln">                        <span class="role">:ord</span> (z7 / <span class="g">ordinal-entity</span></span>
-<span class="ln">                              <span class="role">:value</span> <span class="g">1</span>)</span>
-<span class="ln">                        <span class="role">:ARG1-of</span> (z8 / <span class="g">designate-01</span></span>
-<span class="ln">                              <span class="role">:ARG0</span> (z9 / <span class="r">government-organization</span></span>
-<span class="ln">                                    <span class="role">:name</span> (z10 / <span class="g">name</span></span>
-<span class="ln">                                          <span class="role">:op1</span> <span class="g">&quot;Supreme&quot;</span></span>
-<span class="ln">                                          <span class="role">:op2</span> <span class="g">&quot;Court&quot;</span>))</span>
-<span class="ln">                              <span class="role">:ARG2</span> (z11 / <span class="g">person</span></span>
-<span class="ln">                                    <span class="role">:ARG0-of</span> (z12 / <span class="g">have-rel-role-91</span></span>
-<span class="ln">                                          <span class="role">:ARG2</span> (z13 / <span class="r">attorney</span></span>
-<span class="ln">                                                <span class="role">:mod</span> (z14 / <span class="g">senior</span>)))))))</span>
-<span class="ln">            <span class="role">:op2</span> (z15 / <span class="r">woman</span></span>
-<span class="ln">                  <span class="role">:ord</span> (z16 / <span class="g">ordinal-entity</span></span>
-<span class="ln">                        <span class="role">:value</span> <span class="g">1</span>)</span>
-<span class="ln">                  <span class="role">:ARG0-of</span> (z17 / <span class="g">have-org-role-91</span></span>
-<span class="ln">                        <span class="role">:ARG1</span> (z18 / <span class="r">government-organization</span></span>
-<span class="ln">                              <span class="role">:name</span> (z19 / <span class="g">name</span></span>
-<span class="ln">                                    <span class="role">:op1</span> <span class="g">&quot;Delhi&quot;</span></span>
-<span class="ln">                                    <span class="role">:op2</span> <span class="g">&quot;High&quot;</span></span>
-<span class="ln">                                    <span class="role">:op3</span> <span class="g">&quot;Court&quot;</span>))</span>
-<span class="ln">                        <span class="role">:ARG2</span> (z20 / <span class="g">person</span></span>
-<span class="ln">                              <span class="role">:ARG0-of</span> (z21 / <span class="g">judge-01</span>))))</span>
-<span class="ln">            <span class="role">:op3</span> (z22 / <span class="r">woman</span></span>
-<span class="ln">                  <span class="role">:ord</span> (z23 / <span class="g">ordinal-entity</span></span>
-<span class="ln">                        <span class="role">:value</span> <span class="g">1</span>)</span>
-<span class="ln">                  <span class="role">:ARG0-of</span> (z24 / <span class="g">have-org-role-91</span></span>
-<span class="ln">                        <span class="role">:ARG1</span> (z25 / <span class="r">government-organization</span></span>
-<span class="ln">                              <span class="role">:name</span> (z26 / <span class="g">name</span></span>
-<span class="ln">                                    <span class="role">:op1</span> <span class="g">&quot;State&quot;</span></span>
-<span class="ln">                                    <span class="role">:op2</span> <span class="g">&quot;High&quot;</span></span>
-<span class="ln">                                    <span class="role">:op3</span> <span class="g">&quot;Court&quot;</span></span>
-<span class="ln">                                    <span class="role">:op4</span> <span class="r">&quot;of&quot;</span></span>
-<span class="ln">                                    <span class="role">:op5</span> <span class="g">&quot;Judicature&quot;</span>)</span>
-<span class="ln">                              <span class="role">:location</span> (z27 / <span class="g">country</span></span>
-<span class="ln">                                    <span class="role">:name</span> (z28 / <span class="g">name</span></span>
-<span class="ln">                                          <span class="role">:op1</span> <span class="g">&quot;India&quot;</span>)))</span>
-<span class="ln">                        <span class="role">:ARG2</span> (z29 / <span class="g">justice</span></span>
-<span class="ln">                              <span class="role">:mod</span> (z30 / <span class="g">chief</span>))))))</span></pre></div>
-    <div class="panel"><h3>AGENT</h3><pre><span class="ln">(c / <span class="g">contrast-01</span></span>
-<span class="ln">      <span class="role">:ARG1</span> (r / <span class="g">remember-01</span></span>
-<span class="ln">            <span class="role">:ARG1</span> (p / <span class="g">person</span></span>
-<span class="ln">                  <span class="role">:legal-name</span> <span class="g">&quot;Justice Leila Seth&quot;</span></span>
-<span class="ln">                  <span class="role">:wiki</span> <span class="g">&quot;Leila_Seth&quot;</span>)</span>
-<span class="ln">            <span class="role">:ARG2</span> (a / <span class="g">and</span></span>
-<span class="ln">                  <span class="role">:op1</span> (w1 / <span class="g">person</span></span>
-<span class="ln">                        <span class="role">:legal-name</span> <span class="g">&quot;Justice Leila Seth&quot;</span></span>
-<span class="ln">                        <span class="role">:wiki</span> <span class="g">&quot;Leila_Seth&quot;</span></span>
-<span class="ln">                        <span class="role">:ARG1-of</span> (d / <span class="g">designate-01</span></span>
-<span class="ln">                              <span class="role">:ARG0</span> (sc / <span class="g">gov-entity</span></span>
-<span class="ln">                                    <span class="role">:legal-type</span> <span class="g">&quot;court&quot;</span></span>
-<span class="ln">                                    <span class="role">:legal-name</span> <span class="g">&quot;Supreme Court of India&quot;</span></span>
-<span class="ln">                                    <span class="role">:wiki</span> <span class="g">&quot;Supreme_Court_of_India&quot;</span>)</span>
-<span class="ln">                              <span class="role">:ARG2</span> (r1 / <span class="g">role</span></span>
-<span class="ln">                                    <span class="role">:legal-name</span> <span class="g">&quot;Senior Advocate&quot;</span>)))</span>
-<span class="ln">                  <span class="role">:op2</span> (w2 / <span class="g">person</span></span>
-<span class="ln">                        <span class="role">:legal-name</span> <span class="g">&quot;Justice Leila Seth&quot;</span></span>
-<span class="ln">                        <span class="role">:wiki</span> <span class="g">&quot;Leila_Seth&quot;</span></span>
-<span class="ln">                        <span class="role">:ARG1-of</span> (j / <span class="g">judge-01</span></span>
-<span class="ln">                              <span class="role">:ARG1</span> (dhc / <span class="g">gov-entity</span></span>
-<span class="ln">                                    <span class="role">:legal-type</span> <span class="g">&quot;court&quot;</span></span>
-<span class="ln">                                    <span class="role">:legal-name</span> <span class="g">&quot;Delhi High Court&quot;</span></span>
-<span class="ln">                                    <span class="role">:wiki</span> <span class="g">&quot;Delhi_High_Court&quot;</span>)))</span>
-<span class="ln">                  <span class="role">:op3</span> (w3 / <span class="g">person</span></span>
-<span class="ln">                        <span class="role">:legal-name</span> <span class="g">&quot;Justice Leila Seth&quot;</span></span>
-<span class="ln">                        <span class="role">:wiki</span> <span class="g">&quot;Leila_Seth&quot;</span></span>
-<span class="ln">                        <span class="role">:ARG1-of</span> (c1 / <span class="g">chief-justice-01</span></span>
-<span class="ln">                              <span class="role">:ARG1</span> (shc / <span class="g">gov-entity</span></span>
-<span class="ln">                                    <span class="role">:legal-type</span> <span class="g">&quot;court&quot;</span></span>
-<span class="ln">                                    <span class="role">:legal-name</span> <span class="g">&quot;State High Court&quot;</span></span>
-<span class="ln">                                    <span class="role">:location</span> (i / <span class="g">country</span> <span class="role">:name</span> <span class="g">&quot;India&quot;</span>))))))</span>
-<span class="ln">      <span class="role">:ARG2</span> (l / <span class="g">lie-01</span></span>
-<span class="ln">            <span class="role">:ARG1</span> (s / <span class="g">story</span></span>
-<span class="ln">                  <span class="role">:quant</span> <span class="g">2</span></span>
-<span class="ln">                  <span class="role">:mod</span> (u / <span class="g">unusual</span>)</span>
-<span class="ln">                  <span class="role">:example</span> (a1 / <span class="g">and</span></span>
-<span class="ln">                        <span class="role">:op1</span> (b / <span class="g">bat</span></span>
-<span class="ln">                              <span class="role">:location</span> (t / <span class="g">toilet</span></span>
-<span class="ln">                                    <span class="role">:mod</span> (m / <span class="g">makeshift</span>)</span>
-<span class="ln">                                    <span class="role">:part-of</span> (phc / <span class="g">gov-entity</span></span>
-<span class="ln">                                          <span class="role">:legal-type</span> <span class="g">&quot;court&quot;</span></span>
-<span class="ln">                                          <span class="role">:legal-name</span> <span class="g">&quot;The Hon&#x27;ble High Court of Judicature at Patna&quot;</span></span>
-<span class="ln">                                          <span class="role">:wiki</span> <span class="g">&quot;Patna_High_Court&quot;</span>)))</span>
-<span class="ln">                        <span class="role">:op2</span> (lit / <span class="g">person</span></span>
-<span class="ln">                              <span class="role">:mod</span> (g / <span class="g">grateful</span>)</span>
-<span class="ln">                              <span class="role">:ARG0-of</span> (c2 / <span class="g">call-01</span></span>
-<span class="ln">                                    <span class="role">:ARG1</span> (p2 / <span class="g">person</span></span>
-<span class="ln">                                          <span class="role">:legal-name</span> <span class="g">&quot;Justice Leila Seth&quot;</span></span>
-<span class="ln">                                          <span class="role">:wiki</span> <span class="g">&quot;Leila_Seth&quot;</span>)</span>
-<span class="ln">                                    <span class="role">:ARG2</span> (n / <span class="g">name</span> <span class="role">:value</span> <span class="g">&quot;Leila Babu&quot;</span>)))))</span>
-<span class="ln">            <span class="role">:ARG2</span> (o / <span class="g">offer-01</span></span>
-<span class="ln">                  <span class="role">:ARG0</span> (e / <span class="g">occurrence</span></span>
-<span class="ln">                        <span class="role">:quant</span> <span class="g">2</span>)</span>
-<span class="ln">                  <span class="role">:ARG1</span> (g1 / <span class="g">glimpse</span></span>
-<span class="ln">                        <span class="role">:ARG1</span> (p3 / <span class="g">person</span></span>
-<span class="ln">                              <span class="role">:legal-name</span> <span class="g">&quot;Justice Leila Seth&quot;</span></span>
-<span class="ln">                              <span class="role">:wiki</span> <span class="g">&quot;Leila_Seth&quot;</span></span>
-<span class="ln">                              <span class="role">:ARG1-of</span> (b1 / <span class="g">behind-01</span></span>
-<span class="ln">                                    <span class="role">:ARG2</span> (m1 / <span class="g">milestone</span>)))</span>
-<span class="ln">                        <span class="role">:ARG2</span> (pr / <span class="g">profession</span></span>
-<span class="ln">                              <span class="role">:ARG1-of</span> (c3 / <span class="g">change-01</span></span>
-<span class="ln">                                    <span class="role">:ARG0</span> (p4 / <span class="g">person</span></span>
-<span class="ln">                                          <span class="role">:legal-name</span> <span class="g">&quot;Justice Leila Seth&quot;</span></span>
-<span class="ln">                                          <span class="role">:wiki</span> <span class="g">&quot;Leila_Seth&quot;</span>)))))))</span></pre></div>
+
+    <div><p class="label">SPRING</p><pre>(z1 / contrast-01
+      :ARG1 (z2 / remember-01
+            :ARG1 (z3 / person
+                  :name (z4 / name
+                        :op1 &quot;Justice&quot;
+                        :op2 &quot;Seth&quot;))
+            :ARG2 (z5 / and
+                  :op1 (z6 / woman
+                        :ord (z7 / ordinal-entity
+                              :value 1)
+                        :ARG1-of (z8 / designate-01
+                              :ARG0 (z9 / government-organization
+                                    :name (z10 / name
+                                          :op1 &quot;Supreme&quot;
+                                          :op2 &quot;Court&quot;))
+                              :ARG2 (z11 / person
+                                    :ARG0-of (z12 / have-rel-role-91
+                                          :ARG2 (z13 / attorney
+                                                :mod (z14 / senior)))))))
+            :op2 (z15 / woman
+                  :ord (z16 / ordinal-entity
+                        :value 1)
+                  :ARG0-of (z17 / have-org-role-91
+                        :ARG1 (z18 / government-organization
+                              :name (z19 / name
+                                    :op1 &quot;Delhi&quot;
+                                    :op2 &quot;High&quot;
+                                    :op3 &quot;Court&quot;))
+                        :ARG2 (z20 / person
+                              :ARG0-of (z21 / judge-01))))
+            :op3 (z22 / woman
+                  :ord (z23 / ordinal-entity
+                        :value 1)
+                  :ARG0-of (z24 / have-org-role-91
+                        :ARG1 (z25 / government-organization
+                              :name (z26 / name
+                                    :op1 &quot;State&quot;
+                                    :op2 &quot;High&quot;
+                                    :op3 &quot;Court&quot;
+                                    :op4 &quot;of&quot;
+                                    :op5 &quot;Judicature&quot;)
+                              :location (z27 / country
+                                    :name (z28 / name
+                                          :op1 &quot;India&quot;)))
+                        :ARG2 (z29 / justice
+                              :mod (z30 / chief))))))</pre></div>
+
+    <div><p class="label">AGENT</p><pre>(c / contrast-01
+      :ARG1 (r / remember-01
+            :ARG1 (p / person
+                  :legal-name &quot;Justice Leila Seth&quot;
+                  :wiki &quot;Leila_Seth&quot;)
+            :ARG2 (a / and
+                  :op1 (w1 / person
+                        :legal-name &quot;Justice Leila Seth&quot;
+                        :wiki &quot;Leila_Seth&quot;
+                        :ARG1-of (d / designate-01
+                              :ARG0 (sc / gov-entity
+                                    :legal-type &quot;court&quot;
+                                    :legal-name &quot;Supreme Court of India&quot;
+                                    :wiki &quot;Supreme_Court_of_India&quot;)
+                              :ARG2 (r1 / role
+                                    :legal-name &quot;Senior Advocate&quot;)))
+                  :op2 (w2 / person
+                        :legal-name &quot;Justice Leila Seth&quot;
+                        :wiki &quot;Leila_Seth&quot;
+                        :ARG1-of (j / judge-01
+                              :ARG1 (dhc / gov-entity
+                                    :legal-type &quot;court&quot;
+                                    :legal-name &quot;Delhi High Court&quot;
+                                    :wiki &quot;Delhi_High_Court&quot;)))
+                  :op3 (w3 / person
+                        :legal-name &quot;Justice Leila Seth&quot;
+                        :wiki &quot;Leila_Seth&quot;
+                        :ARG1-of (c1 / chief-justice-01
+                              :ARG1 (shc / gov-entity
+                                    :legal-type &quot;court&quot;
+                                    :legal-name &quot;State High Court&quot;
+                                    :location (i / country :name &quot;India&quot;))))))
+      :ARG2 (l / lie-01
+            :ARG1 (s / story
+                  :quant 2
+                  :mod (u / unusual)
+                  :example (a1 / and
+                        :op1 (b / bat
+                              :location (t / toilet
+                                    :mod (m / makeshift)
+                                    :part-of (phc / gov-entity
+                                          :legal-type &quot;court&quot;
+                                          :legal-name &quot;The Hon&#x27;ble High Court of Judicature at Patna&quot;
+                                          :wiki &quot;Patna_High_Court&quot;)))
+                        :op2 (lit / person
+                              :mod (g / grateful)
+                              :ARG0-of (c2 / call-01
+                                    :ARG1 (p2 / person
+                                          :legal-name &quot;Justice Leila Seth&quot;
+                                          :wiki &quot;Leila_Seth&quot;)
+                                    :ARG2 (n / name :value &quot;Leila Babu&quot;)))))
+            :ARG2 (o / offer-01
+                  :ARG0 (e / occurrence
+                        :quant 2)
+                  :ARG1 (g1 / glimpse
+                        :ARG1 (p3 / person
+                              :legal-name &quot;Justice Leila Seth&quot;
+                              :wiki &quot;Leila_Seth&quot;
+                              :ARG1-of (b1 / behind-01
+                                    :ARG2 (m1 / milestone)))
+                        :ARG2 (pr / profession
+                              :ARG1-of (c3 / change-01
+                                    :ARG0 (p4 / person
+                                          :legal-name &quot;Justice Leila Seth&quot;
+                                          :wiki &quot;Leila_Seth&quot;)))))))</pre></div>
+
   </div>
+
 </section>
 
-<section class="case major" id="legal-000191">
-  <div class="chead"><span class="badge major">MAJOR</span> <code>legal-000191</code>
-    <span class="muted">livelaw · article 4 · Remembering Justice Leila Seth At 96</span></div>
-  <div class="sent">When Justice Leila Seth asked her only female colleague how she managed, the response was blunt, how could Justice Seth expect to practise successfully in Bihar if she was afraid of bats?</div>
+<section class="case" id="legal-000191">
+
+  <p class="chead"><code>legal-000191</code> &middot; livelaw · article 4 · Remembering Justice Leila Seth At 96</p>
+
+  <p class="sent">When Justice Leila Seth asked her only female colleague how she managed, the response was blunt, how could Justice Seth expect to practise successfully in Bihar if she was afraid of bats?</p>
+
   <div class="cols">
-    <div class="panel"><h3>SPRING</h3><pre><span class="ln">(z1 / <span class="g">and</span></span>
-<span class="ln">      <span class="role">:op1</span> (z2 / <span class="g">blunt-02</span></span>
-<span class="ln">            <span class="role">:ARG2-of</span> (z3 / <span class="g">respond-01</span></span>
-<span class="ln">                  <span class="role">:ARG0</span> (z4 / <span class="r">she</span>)</span>
-<span class="ln">                  <span class="role">:ARG1</span> (z5 / <span class="g">ask-01</span></span>
-<span class="ln">                        <span class="role">:ARG0</span> z4</span>
-<span class="ln">                        <span class="role">:ARG1</span> (z6 / <span class="r">thing</span></span>
-<span class="ln">                              <span class="role">:manner-of</span> (z7 / <span class="g">manage-01</span></span>
-<span class="ln">                                    <span class="role">:ARG0</span> z4))</span>
-<span class="ln">                        <span class="role">:ARG2</span> (z8 / <span class="g">colleague</span></span>
-<span class="ln">                              <span class="role">:mod</span> (z9 / <span class="g">female</span>)</span>
-<span class="ln">                              <span class="role">:mod</span> (z10 / <span class="g">only</span>)</span>
-<span class="ln">                              <span class="role">:poss</span> z4)))))</span></pre></div>
-    <div class="panel"><h3>AGENT</h3><pre><span class="ln">(a / <span class="g">and</span></span>
-<span class="ln">      <span class="role">:op1</span> (r / <span class="g">respond-01</span></span>
-<span class="ln">            <span class="role">:ARG0</span> (c / <span class="g">colleague</span></span>
-<span class="ln">                  <span class="role">:mod</span> (f / <span class="g">female</span>)</span>
-<span class="ln">                  <span class="role">:mod</span> (o / <span class="g">only</span>)</span>
-<span class="ln">                  <span class="role">:poss</span> (s / <span class="g">person</span> <span class="role">:name</span> (n / <span class="g">&quot;Justice Leila Seth&quot;</span>)))</span>
-<span class="ln">            <span class="role">:ARG1</span> (b / <span class="g">blunt-01</span>))</span>
-<span class="ln">      <span class="role">:op2</span> (e / <span class="g">expect-01</span></span>
-<span class="ln">            <span class="role">:ARG0</span> s</span>
-<span class="ln">            <span class="role">:ARG1</span> (p / <span class="g">practise-01</span></span>
-<span class="ln">                  <span class="role">:manner</span> (s2 / <span class="g">successfully</span>)</span>
-<span class="ln">                  <span class="role">:location</span> (b2 / <span class="g">city</span> <span class="role">:name</span> (n2 / <span class="g">&quot;Bihar&quot;</span>)))</span>
-<span class="ln">            <span class="role">:condition</span> (f2 / <span class="g">fear-01</span></span>
-<span class="ln">                  <span class="role">:ARG0</span> s</span>
-<span class="ln">                  <span class="role">:ARG1</span> (b3 / <span class="g">bat</span>))))</span></pre></div>
+
+    <div><p class="label">SPRING</p><pre>(z1 / and
+      :op1 (z2 / blunt-02
+            :ARG2-of (z3 / respond-01
+                  :ARG0 (z4 / she)
+                  :ARG1 (z5 / ask-01
+                        :ARG0 z4
+                        :ARG1 (z6 / thing
+                              :manner-of (z7 / manage-01
+                                    :ARG0 z4))
+                        :ARG2 (z8 / colleague
+                              :mod (z9 / female)
+                              :mod (z10 / only)
+                              :poss z4)))))</pre></div>
+
+    <div><p class="label">AGENT</p><pre>(a / and
+      :op1 (r / respond-01
+            :ARG0 (c / colleague
+                  :mod (f / female)
+                  :mod (o / only)
+                  :poss (s / person :name (n / &quot;Justice Leila Seth&quot;)))
+            :ARG1 (b / blunt-01))
+      :op2 (e / expect-01
+            :ARG0 s
+            :ARG1 (p / practise-01
+                  :manner (s2 / successfully)
+                  :location (b2 / city :name (n2 / &quot;Bihar&quot;)))
+            :condition (f2 / fear-01
+                  :ARG0 s
+                  :ARG1 (b3 / bat))))</pre></div>
+
   </div>
+
 </section>
 
-<section class="case major" id="legal-000208">
-  <div class="chead"><span class="badge major">MAJOR</span> <code>legal-000208</code>
-    <span class="muted">livelaw · article 4 · Remembering Justice Leila Seth At 96</span></div>
-  <div class="sent">What stayed with Justice Leila Seth for years was a small gift from a man who had very little to offer, a simple gesture through which he expressed his gratitude to a lawyer who had made a genuine difference to his life.</div>
+<section class="case" id="legal-000208">
+
+  <p class="chead"><code>legal-000208</code> &middot; livelaw · article 4 · Remembering Justice Leila Seth At 96</p>
+
+  <p class="sent">What stayed with Justice Leila Seth for years was a small gift from a man who had very little to offer, a simple gesture through which he expressed his gratitude to a lawyer who had made a genuine difference to his life.</p>
+
   <div class="cols">
-    <div class="panel"><h3>SPRING</h3><pre><span class="ln">(z1 / <span class="r">thing</span></span>
-<span class="ln">      <span class="role">:ARG1-of</span> (z2 / <span class="g">stay-01</span></span>
-<span class="ln">            <span class="role">:ARG2</span> (z3 / <span class="r">she</span>)</span>
-<span class="ln">            <span class="role">:duration</span> (z4 / <span class="g">multiple</span></span>
-<span class="ln">                  <span class="role">:op1</span> (z5 / <span class="r">temporal-quantity</span></span>
-<span class="ln">                        <span class="role">:quant</span> <span class="g">1</span></span>
-<span class="ln">                        <span class="role">:unit</span> (z6 / <span class="g">year</span>))))</span>
-<span class="ln">      <span class="role">:domain</span> (z7 / <span class="r">thing</span></span>
-<span class="ln">            <span class="role">:ARG1-of</span> (z8 / <span class="g">gift-01</span></span>
-<span class="ln">                  <span class="role">:ARG0</span> (z9 / <span class="g">man</span></span>
-<span class="ln">                        <span class="role">:ARG0-of</span> (z10 / <span class="g">offer-01</span></span>
-<span class="ln">                              <span class="role">:ARG1</span> (z11 / <span class="g">little</span></span>
-<span class="ln">                                    <span class="role">:degree</span> (z12 / <span class="g">very</span>)))))</span>
-<span class="ln">            <span class="role">:mod</span> (z13 / <span class="g">gesture-01</span></span>
-<span class="ln">                  <span class="role">:ARG1-of</span> (z14 / <span class="g">simple-02</span>)</span>
-<span class="ln">                  <span class="role">:instrument-of</span> (z15 / <span class="g">express-01</span></span>
-<span class="ln">                        <span class="role">:ARG0</span> z9</span>
-<span class="ln">                        <span class="role">:ARG1</span> (z16 / <span class="g">gratitude</span></span>
-<span class="ln">                              <span class="role">:poss</span> z9</span>
-<span class="ln">                              <span class="role">:beneficiary</span> (z17 / <span class="r">lawyer</span></span>
-<span class="ln">                                    <span class="role">:ARG0-of</span> (z18 / <span class="r">make-02</span></span>
-<span class="ln">                                          <span class="role">:ARG1</span> (z19 / <span class="r">differ-02</span></span>
-<span class="ln">                                                <span class="role">:ARG1</span> (z20 / <span class="r">life</span></span>
-<span class="ln">                                                      <span class="role">:poss</span> z9)</span>
-<span class="ln">                                                <span class="role">:mod</span> (z21 / <span class="r">genuine</span>)))))))</span>
-<span class="ln">            <span class="role">:mod</span> (z22 / <span class="g">small</span>)))</span></pre></div>
-    <div class="panel"><h3>AGENT</h3><pre><span class="ln">(s / <span class="g">stay-01</span></span>
-<span class="ln">      <span class="role">:ARG1</span> (g / <span class="g">gift-01</span></span>
-<span class="ln">            <span class="role">:mod</span> (s2 / <span class="g">small</span>)</span>
-<span class="ln">            <span class="role">:ARG0</span> (m / <span class="g">man</span></span>
-<span class="ln">                  <span class="role">:ARG0-of</span> (o / <span class="g">offer-01</span></span>
-<span class="ln">                        <span class="role">:ARG1</span> (l / <span class="g">little</span></span>
-<span class="ln">                              <span class="role">:degree</span> (v / <span class="g">very</span>)))))</span>
-<span class="ln">      <span class="role">:ARG2</span> (p / <span class="g">person</span> <span class="role">:name</span> <span class="g">&quot;Justice Leila Seth&quot;</span>)</span>
-<span class="ln">      <span class="role">:duration</span> (y / <span class="g">year</span> <span class="role">:quant</span> (m2 / <span class="g">multiple</span>))</span>
-<span class="ln">      <span class="role">:ARG1-of</span> (g2 / <span class="g">gesture-01</span></span>
-<span class="ln">            <span class="role">:mod</span> (s3 / <span class="g">simple</span>)</span>
-<span class="ln">            <span class="role">:instrument-of</span> (e / <span class="g">express-01</span></span>
-<span class="ln">                  <span class="role">:ARG0</span> m</span>
-<span class="ln">                  <span class="role">:ARG1</span> (gr / <span class="g">gratitude</span></span>
-<span class="ln">                        <span class="role">:poss</span> m</span>
-<span class="ln">                        <span class="role">:beneficiary</span> p))))</span></pre></div>
+
+    <div><p class="label">SPRING</p><pre>(z1 / thing
+      :ARG1-of (z2 / stay-01
+            :ARG2 (z3 / she)
+            :duration (z4 / multiple
+                  :op1 (z5 / temporal-quantity
+                        :quant 1
+                        :unit (z6 / year))))
+      :domain (z7 / thing
+            :ARG1-of (z8 / gift-01
+                  :ARG0 (z9 / man
+                        :ARG0-of (z10 / offer-01
+                              :ARG1 (z11 / little
+                                    :degree (z12 / very)))))
+            :mod (z13 / gesture-01
+                  :ARG1-of (z14 / simple-02)
+                  :instrument-of (z15 / express-01
+                        :ARG0 z9
+                        :ARG1 (z16 / gratitude
+                              :poss z9
+                              :beneficiary (z17 / lawyer
+                                    :ARG0-of (z18 / make-02
+                                          :ARG1 (z19 / differ-02
+                                                :ARG1 (z20 / life
+                                                      :poss z9)
+                                                :mod (z21 / genuine)))))))
+            :mod (z22 / small)))</pre></div>
+
+    <div><p class="label">AGENT</p><pre>(s / stay-01
+      :ARG1 (g / gift-01
+            :mod (s2 / small)
+            :ARG0 (m / man
+                  :ARG0-of (o / offer-01
+                        :ARG1 (l / little
+                              :degree (v / very)))))
+      :ARG2 (p / person :name &quot;Justice Leila Seth&quot;)
+      :duration (y / year :quant (m2 / multiple))
+      :ARG1-of (g2 / gesture-01
+            :mod (s3 / simple)
+            :instrument-of (e / express-01
+                  :ARG0 m
+                  :ARG1 (gr / gratitude
+                        :poss m
+                        :beneficiary p))))</pre></div>
+
   </div>
+
 </section>
+
 <h2>MINOR</h2>
 
-<section class="case minor" id="legal-000073">
-  <div class="chead"><span class="badge minor">MINOR</span> <code>legal-000073</code>
-    <span class="muted">livelaw · article 1 · Equal Access To Joy: Disability And Right To Entertainment</span></div>
-  <div class="sent">The framework should clarify the consequences of non-compliance, which include corrective decisions or, in appropriate cases, proportionate sanctions.</div>
+<section class="case" id="legal-000073">
+
+  <p class="chead"><code>legal-000073</code> &middot; livelaw · article 1 · Equal Access To Joy: Disability And Right To Entertainment</p>
+
+  <p class="sent">The framework should clarify the consequences of non-compliance, which include corrective decisions or, in appropriate cases, proportionate sanctions.</p>
+
   <div class="cols">
-    <div class="panel"><h3>SPRING</h3><pre><span class="ln">(z1 / <span class="g">recommend-01</span></span>
-<span class="ln">      <span class="role">:ARG1</span> (z2 / <span class="g">clarify-10</span></span>
-<span class="ln">            <span class="role">:ARG0</span> (z3 / <span class="g">framework</span>)</span>
-<span class="ln">            <span class="role">:ARG1</span> (z4 / <span class="g">consequence-03</span></span>
-<span class="ln">                  <span class="role">:ARG1</span> (z5 / <span class="g">comply-01</span></span>
-<span class="ln">                        <span class="role">:polarity</span> -)</span>
-<span class="ln">                  <span class="role">:ARG2-of</span> (z6 / <span class="g">include-01</span></span>
-<span class="ln">                        <span class="role">:ARG1</span> (z7 / or</span>
-<span class="ln">                              <span class="role">:op1</span> (z8 / <span class="g">decide-01</span></span>
-<span class="ln">                                    <span class="role">:ARG3-of</span> (z9 / <span class="g">correct-01</span>))</span>
-<span class="ln">                              <span class="role">:op2</span> (z10 / <span class="g">sanction-02</span></span>
-<span class="ln">                                    <span class="role">:mod</span> (z11 / <span class="g">proportionate</span>)</span>
-<span class="ln">                                    <span class="role">:condition</span> (z12 / <span class="g">case</span></span>
-<span class="ln">                                          <span class="role">:ARG1-of</span> (z13 / <span class="g">appropriate-02</span>))))))))</span></pre></div>
-    <div class="panel"><h3>AGENT</h3><pre><span class="ln">(r / <span class="g">recommend-01</span></span>
-<span class="ln">      <span class="role">:ARG1</span> (c / <span class="g">clarify-10</span></span>
-<span class="ln">            <span class="role">:ARG0</span> (f / <span class="g">framework</span>)</span>
-<span class="ln">            <span class="role">:ARG1</span> (con / <span class="g">consequence-03</span></span>
-<span class="ln">                  <span class="role">:ARG1</span> (com / <span class="g">comply-01</span></span>
-<span class="ln">                        <span class="role">:polarity</span> -)</span>
-<span class="defect">                  <span class="role">:ARG2-of</span> (i / <span class="g">include-01</span></span>
-<span class="defect">                        <span class="role">:ARG1</span> (o / or</span>
-<span class="ln">                              <span class="role">:op1</span> (d / <span class="g">decide-01</span></span>
-<span class="ln">                                    <span class="role">:ARG3-of</span> (cor / <span class="g">correct-01</span>))</span>
-<span class="ln">                              <span class="role">:op2</span> (s / <span class="g">sanction-02</span></span>
-<span class="ln">                                    <span class="role">:mod</span> (p / <span class="g">proportionate</span>)</span>
-<span class="ln">                                    <span class="role">:condition</span> (ca / <span class="g">case</span></span>
-<span class="ln">                                          <span class="role">:ARG1-of</span> (app / <span class="g">appropriate-02</span>))))))))</span></pre></div>
+
+    <div><p class="label">SPRING</p><pre>(z1 / recommend-01
+      :ARG1 (z2 / clarify-10
+            :ARG0 (z3 / framework)
+            :ARG1 (z4 / consequence-03
+                  :ARG1 (z5 / comply-01
+                        :polarity -)
+                  :ARG2-of (z6 / include-01
+                        :ARG1 (z7 / or
+                              :op1 (z8 / decide-01
+                                    :ARG3-of (z9 / correct-01))
+                              :op2 (z10 / sanction-02
+                                    :mod (z11 / proportionate)
+                                    :condition (z12 / case
+                                          :ARG1-of (z13 / appropriate-02))))))))</pre></div>
+
+    <div><p class="label">AGENT</p><pre>(r / recommend-01
+      :ARG1 (c / clarify-10
+            :ARG0 (f / framework)
+            :ARG1 (con / consequence-03
+                  :ARG1 (com / comply-01
+                        :polarity -)
+                  :ARG2-of (i / include-01
+                        :ARG1 (o / or
+                              :op1 (d / decide-01
+                                    :ARG3-of (cor / correct-01))
+                              :op2 (s / sanction-02
+                                    :mod (p / proportionate)
+                                    :condition (ca / case
+                                          :ARG1-of (app / appropriate-02))))))))</pre></div>
+
   </div>
+
 </section>
 
-<section class="case minor" id="legal-000227">
-  <div class="chead"><span class="badge minor">MINOR</span> <code>legal-000227</code>
-    <span class="muted">livelaw · article 4 · Remembering Justice Leila Seth At 96</span></div>
-  <div class="sent">Justice Leila Seth died on 5 May 2017, aged 86, having lived a life that changed the Indian legal profession in ways both visible and lasting.</div>
+<section class="case" id="legal-000227">
+
+  <p class="chead"><code>legal-000227</code> &middot; livelaw · article 4 · Remembering Justice Leila Seth At 96</p>
+
+  <p class="sent">Justice Leila Seth died on 5 May 2017, aged 86, having lived a life that changed the Indian legal profession in ways both visible and lasting.</p>
+
   <div class="cols">
-    <div class="panel"><h3>SPRING</h3><pre><span class="ln">(z1 / <span class="g">die-01</span></span>
-<span class="ln">      <span class="role">:ARG1</span> (z2 / <span class="g">person</span></span>
-<span class="ln">            <span class="role">:name</span> (z3 / <span class="g">name</span></span>
-<span class="ln">                  <span class="role">:op1</span> <span class="g">&quot;Leila&quot;</span></span>
-<span class="ln">                  <span class="role">:op2</span> <span class="g">&quot;Seth&quot;</span>)</span>
-<span class="ln">            <span class="role">:ARG0-of</span> (z4 / <span class="r">have-org-role-91</span></span>
-<span class="ln">                  <span class="role">:ARG2</span> (z5 / <span class="g">justice</span>))</span>
-<span class="ln">            <span class="role">:age</span> (z6 / <span class="g">temporal-quantity</span></span>
-<span class="ln">                  <span class="role">:quant</span> <span class="g">86</span></span>
-<span class="ln">                  <span class="role">:unit</span> (z7 / <span class="g">year</span>)))</span>
-<span class="ln">      <span class="role">:time</span> (z8 / <span class="g">date-entity</span></span>
-<span class="ln">            <span class="role">:day</span> <span class="g">5</span></span>
-<span class="ln">            <span class="role">:month</span> <span class="g">5</span></span>
-<span class="ln">            <span class="role">:year</span> <span class="g">2017</span>)</span>
-<span class="defect">      <span class="role">:ARG1-of</span> (z9 / <span class="g">cause-01</span></span>
-<span class="defect">            <span class="role">:ARG0</span> (z10 / <span class="g">live-01</span></span>
-<span class="ln">                  <span class="role">:ARG0</span> z2</span>
-<span class="ln">                  <span class="role">:ARG1</span> (z11 / <span class="g">life</span></span>
-<span class="ln">                        <span class="role">:ARG0-of</span> (z12 / <span class="g">change-01</span></span>
-<span class="ln">                              <span class="role">:ARG1</span> (z13 / <span class="g">profession</span></span>
-<span class="ln">                                    <span class="role">:ARG1-of</span> (z14 / <span class="g">legal-02</span>)</span>
-<span class="ln">                                    <span class="role">:mod</span> (z15 / <span class="g">country</span></span>
-<span class="ln">                                          <span class="role">:name</span> (z16 / <span class="g">name</span></span>
-<span class="ln">                                                <span class="role">:op1</span> <span class="g">&quot;India&quot;</span>)))</span>
-<span class="ln">                              <span class="role">:manner</span> (z17 / <span class="g">and</span></span>
-<span class="ln">                                    <span class="role">:op1</span> (z18 / <span class="g">see-01</span></span>
-<span class="ln">                                          <span class="role">:ARG1</span> z13)</span>
-<span class="ln">                                    <span class="role">:op2</span> (z19 / <span class="g">last-01</span></span>
-<span class="ln">                                          <span class="role">:ARG1</span> z13)))))))</span></pre></div>
-    <div class="panel"><h3>AGENT</h3><pre><span class="ln">(d / <span class="g">die-01</span></span>
-<span class="ln">      <span class="role">:ARG1</span> (p / <span class="g">person</span></span>
-<span class="ln">            <span class="role">:legal-name</span> <span class="g">&quot;Justice Leila Seth&quot;</span></span>
-<span class="ln">            <span class="role">:age</span> (q / <span class="g">quantity-entity</span></span>
-<span class="ln">                  <span class="role">:quant</span> <span class="g">86</span></span>
-<span class="ln">                  <span class="role">:unit</span> (y / <span class="g">year</span>)))</span>
-<span class="ln">      <span class="role">:time</span> (t / <span class="g">date-entity</span></span>
-<span class="ln">            <span class="role">:day</span> <span class="g">5</span></span>
-<span class="ln">            <span class="role">:month</span> <span class="g">5</span></span>
-<span class="ln">            <span class="role">:year</span> <span class="g">2017</span>)</span>
-<span class="defect">      <span class="role">:ARG1-of</span> (c / <span class="g">cause-01</span></span>
-<span class="defect">            <span class="role">:ARG0</span> (l / <span class="g">live-01</span></span>
-<span class="ln">                  <span class="role">:ARG0</span> p</span>
-<span class="ln">                  <span class="role">:ARG1</span> (li / <span class="g">life</span></span>
-<span class="ln">                        <span class="role">:ARG0-of</span> (ch / <span class="g">change-01</span></span>
-<span class="ln">                              <span class="role">:ARG1</span> (pr / <span class="g">profession</span></span>
-<span class="ln">                                    <span class="role">:mod</span> (l2 / <span class="g">legal</span>)</span>
-<span class="ln">                                    <span class="role">:mod</span> (c2 / <span class="g">country</span> <span class="role">:name</span> <span class="g">&quot;India&quot;</span>))</span>
-<span class="ln">                              <span class="role">:manner</span> (a / <span class="g">and</span></span>
-<span class="ln">                                    <span class="role">:op1</span> (v / <span class="g">visible</span>)</span>
-<span class="ln">                                    <span class="role">:op2</span> (la / <span class="g">lasting</span>)))))))</span></pre></div>
+
+    <div><p class="label">SPRING</p><pre>(z1 / die-01
+      :ARG1 (z2 / person
+            :name (z3 / name
+                  :op1 &quot;Leila&quot;
+                  :op2 &quot;Seth&quot;)
+            :ARG0-of (z4 / have-org-role-91
+                  :ARG2 (z5 / justice))
+            :age (z6 / temporal-quantity
+                  :quant 86
+                  :unit (z7 / year)))
+      :time (z8 / date-entity
+            :day 5
+            :month 5
+            :year 2017)
+      :ARG1-of (z9 / cause-01
+            :ARG0 (z10 / live-01
+                  :ARG0 z2
+                  :ARG1 (z11 / life
+                        :ARG0-of (z12 / change-01
+                              :ARG1 (z13 / profession
+                                    :ARG1-of (z14 / legal-02)
+                                    :mod (z15 / country
+                                          :name (z16 / name
+                                                :op1 &quot;India&quot;)))
+                              :manner (z17 / and
+                                    :op1 (z18 / see-01
+                                          :ARG1 z13)
+                                    :op2 (z19 / last-01
+                                          :ARG1 z13)))))))</pre></div>
+
+    <div><p class="label">AGENT</p><pre>(d / die-01
+      :ARG1 (p / person
+            :legal-name &quot;Justice Leila Seth&quot;
+            :age (q / quantity-entity
+                  :quant 86
+                  :unit (y / year)))
+      :time (t / date-entity
+            :day 5
+            :month 5
+            :year 2017)
+      :ARG1-of (c / cause-01
+            :ARG0 (l / live-01
+                  :ARG0 p
+                  :ARG1 (li / life
+                        :ARG0-of (ch / change-01
+                              :ARG1 (pr / profession
+                                    :mod (l2 / legal)
+                                    :mod (c2 / country :name &quot;India&quot;))
+                              :manner (a / and
+                                    :op1 (v / visible)
+                                    :op2 (la / lasting)))))))</pre></div>
+
   </div>
+
 </section>
 
-<section class="case minor" id="legal-000286">
-  <div class="chead"><span class="badge minor">MINOR</span> <code>legal-000286</code>
-    <span class="muted">livelaw · article 6 · Detained, Not Arrested: Do Article 22 Safeguards Reach Preventive Police Detentions?</span></div>
-  <div class="sent"><b>original:</b> State of Haryana, 2025 INSC 162, it added that the burden of proving compliance lies on the police, that telling a relative or preparing an arrest memo does not suffice, and that once a violation is shown, the court must order release.</div><div class="sent"><b>rewritten (used for graph):</b> State of Haryana, 2025 INSC 162, 2025 INSC 162 added that the burden of proving compliance lies on the police, that telling a relative or preparing an arrest memo does not suffice, and that once a violation is shown, the court must order release.</div>
+<section class="case" id="legal-000286">
+
+  <p class="chead"><code>legal-000286</code> &middot; livelaw · article 6 · Detained, Not Arrested: Do Article 22 Safeguards Reach Preventive Police Detentions?</p>
+
+  <p class="sent">original: State of Haryana, 2025 INSC 162, it added that the burden of proving compliance lies on the police, that telling a relative or preparing an arrest memo does not suffice, and that once a violation is shown, the court must order release.</p>
+
+  <p class="sent">rewritten (used for graph): State of Haryana, 2025 INSC 162, 2025 INSC 162 added that the burden of proving compliance lies on the police, that telling a relative or preparing an arrest memo does not suffice, and that once a violation is shown, the court must order release.</p>
+
   <div class="cols">
-    <div class="panel"><h3>SPRING</h3><pre><span class="ln">(z1 / <span class="g">add-01</span></span>
-<span class="ln">      <span class="role">:ARG0</span> (z2 / it)</span>
-<span class="ln">      <span class="role">:ARG1</span> (z3 / <span class="g">and</span></span>
-<span class="ln">            <span class="role">:op1</span> (z4 / <span class="g">burden-01</span></span>
-<span class="ln">                  <span class="role">:ARG1</span> (z5 / <span class="g">police</span>)</span>
-<span class="ln">                  <span class="role">:ARG2</span> (z6 / <span class="g">prove-01</span></span>
-<span class="ln">                        <span class="role">:ARG0</span> z5</span>
-<span class="ln">                        <span class="role">:ARG1</span> (z7 / <span class="g">comply-01</span>)))</span>
-<span class="ln">            <span class="role">:op2</span> (z8 / <span class="g">suffice-01</span></span>
-<span class="ln">                  <span class="role">:polarity</span> -</span>
-<span class="ln">                  <span class="role">:ARG0</span> (z9 / or</span>
-<span class="ln">                        <span class="role">:op1</span> (z10 / <span class="g">tell-01</span></span>
-<span class="ln">                              <span class="role">:ARG0</span> z5</span>
-<span class="ln">                              <span class="role">:ARG2</span> (z11 / <span class="r">person</span></span>
-<span class="ln">                                    <span class="role">:ARG0-of</span> (z12 / <span class="r">have-rel-role-91</span></span>
-<span class="ln">                                          <span class="role">:ARG1</span> z5</span>
-<span class="ln">                                          <span class="role">:ARG2</span> (z13 / <span class="g">relative</span>))))</span>
-<span class="ln">                        <span class="role">:op2</span> (z14 / <span class="g">prepare-01</span></span>
-<span class="ln">                              <span class="role">:ARG0</span> z5</span>
-<span class="ln">                              <span class="role">:ARG1</span> (z15 / <span class="g">memo</span></span>
-<span class="ln">                                    <span class="role">:topic</span> (z16 / <span class="g">arrest-01</span>)))))</span>
-<span class="ln">            <span class="role">:op3</span> (z17 / <span class="g">obligate-01</span></span>
-<span class="ln">                  <span class="role">:ARG2</span> (z18 / <span class="g">order-01</span></span>
-<span class="ln">                        <span class="role">:ARG0</span> (z19 / <span class="g">court</span>)</span>
-<span class="ln">                        <span class="role">:ARG2</span> (z20 / <span class="g">release-01</span>)</span>
-<span class="ln">                        <span class="role">:time</span> (z21 / <span class="g">show-01</span></span>
-<span class="ln">                              <span class="role">:ARG1</span> (z22 / <span class="g">violate-01</span>))))))</span></pre></div>
-    <div class="panel"><h3>AGENT</h3><pre><span class="ln">(a / <span class="g">add-01</span></span>
-<span class="ln">      <span class="role">:ARG0</span> (j / <span class="g">judgment</span></span>
-<span class="ln">            <span class="role">:legal-name</span> <span class="g">&quot;2025 INSC 162&quot;</span></span>
-<span class="ln">            <span class="role">:legal-citation</span> <span class="g">&quot;2025 INSC 162&quot;</span>)</span>
-<span class="ln">      <span class="role">:ARG1</span> (a2 / <span class="g">and</span></span>
-<span class="ln">            <span class="role">:op1</span> (b / <span class="g">burden-01</span></span>
-<span class="ln">                  <span class="role">:ARG1</span> (p / <span class="g">gov-entity</span></span>
-<span class="ln">                        <span class="role">:legal-name</span> <span class="g">&quot;police&quot;</span>)</span>
-<span class="ln">                  <span class="role">:ARG2</span> (p2 / <span class="g">prove-01</span></span>
-<span class="ln">                        <span class="role">:ARG0</span> p</span>
-<span class="ln">                        <span class="role">:ARG1</span> (c / <span class="g">comply-01</span>)))</span>
-<span class="ln">            <span class="role">:op2</span> (s / <span class="g">suffice-01</span></span>
-<span class="ln">                  <span class="role">:polarity</span> -</span>
-<span class="ln">                  <span class="role">:ARG0</span> (o / or</span>
-<span class="ln">                        <span class="role">:op1</span> (t / <span class="g">tell-01</span></span>
-<span class="ln">                              <span class="role">:ARG0</span> p</span>
-<span class="ln">                              <span class="role">:ARG2</span> (r / <span class="g">relative</span>))</span>
-<span class="ln">                        <span class="role">:op2</span> (p3 / <span class="g">prepare-01</span></span>
-<span class="ln">                              <span class="role">:ARG0</span> p</span>
-<span class="ln">                              <span class="role">:ARG1</span> (m / <span class="g">legal-instrument</span></span>
-<span class="ln">                                    <span class="role">:legal-name</span> <span class="g">&quot;arrest memo&quot;</span></span>
-<span class="ln">                                    <span class="role">:topic</span> (a3 / <span class="g">arrest-01</span>)))))</span>
-<span class="ln">            <span class="role">:op3</span> (o2 / <span class="g">obligate-01</span></span>
-<span class="ln">                  <span class="role">:ARG2</span> (o3 / <span class="g">order-01</span></span>
-<span class="ln">                        <span class="role">:ARG0</span> (c2 / <span class="g">court</span>)</span>
-<span class="ln">                        <span class="role">:ARG2</span> (r2 / <span class="g">release-01</span>)</span>
-<span class="ln">                        <span class="role">:time</span> (s2 / <span class="g">show-01</span></span>
-<span class="ln">                              <span class="role">:ARG1</span> (v / <span class="g">violate-01</span>)))))</span>
-<span class="ln">      <span class="role">:legal-cites</span> j)</span></pre></div>
+
+    <div><p class="label">SPRING</p><pre>(z1 / add-01
+      :ARG0 (z2 / it)
+      :ARG1 (z3 / and
+            :op1 (z4 / burden-01
+                  :ARG1 (z5 / police)
+                  :ARG2 (z6 / prove-01
+                        :ARG0 z5
+                        :ARG1 (z7 / comply-01)))
+            :op2 (z8 / suffice-01
+                  :polarity -
+                  :ARG0 (z9 / or
+                        :op1 (z10 / tell-01
+                              :ARG0 z5
+                              :ARG2 (z11 / person
+                                    :ARG0-of (z12 / have-rel-role-91
+                                          :ARG1 z5
+                                          :ARG2 (z13 / relative))))
+                        :op2 (z14 / prepare-01
+                              :ARG0 z5
+                              :ARG1 (z15 / memo
+                                    :topic (z16 / arrest-01)))))
+            :op3 (z17 / obligate-01
+                  :ARG2 (z18 / order-01
+                        :ARG0 (z19 / court)
+                        :ARG2 (z20 / release-01)
+                        :time (z21 / show-01
+                              :ARG1 (z22 / violate-01))))))</pre></div>
+
+    <div><p class="label">AGENT</p><pre>(a / add-01
+      :ARG0 (j / judgment
+            :legal-name &quot;2025 INSC 162&quot;
+            :legal-citation &quot;2025 INSC 162&quot;)
+      :ARG1 (a2 / and
+            :op1 (b / burden-01
+                  :ARG1 (p / gov-entity
+                        :legal-name &quot;police&quot;)
+                  :ARG2 (p2 / prove-01
+                        :ARG0 p
+                        :ARG1 (c / comply-01)))
+            :op2 (s / suffice-01
+                  :polarity -
+                  :ARG0 (o / or
+                        :op1 (t / tell-01
+                              :ARG0 p
+                              :ARG2 (r / relative))
+                        :op2 (p3 / prepare-01
+                              :ARG0 p
+                              :ARG1 (m / legal-instrument
+                                    :legal-name &quot;arrest memo&quot;
+                                    :topic (a3 / arrest-01)))))
+            :op3 (o2 / obligate-01
+                  :ARG2 (o3 / order-01
+                        :ARG0 (c2 / court)
+                        :ARG2 (r2 / release-01)
+                        :time (s2 / show-01
+                              :ARG1 (v / violate-01)))))
+      :legal-cites j)</pre></div>
+
   </div>
+
 </section>
 
-<section class="case minor" id="legal-000525">
-  <div class="chead"><span class="badge minor">MINOR</span> <code>legal-000525</code>
-    <span class="muted">scobserver · article 11 · Scheduled Caste status after religious conversion - Supreme Court Observer</span></div>
-  <div class="sent">While Supreme Court of India considered the findings of Schedule Caste Verification Committee, Central Government of India discarded Report of the Schedule Caste Verification Committee, deeming the report “flawed”.</div>
+<section class="case" id="legal-000525">
+
+  <p class="chead"><code>legal-000525</code> &middot; scobserver · article 11 · Scheduled Caste status after religious conversion - Supreme Court Observer</p>
+
+  <p class="sent">While Supreme Court of India considered the findings of Schedule Caste Verification Committee, Central Government of India discarded Report of the Schedule Caste Verification Committee, deeming the report “flawed”.</p>
+
   <div class="cols">
-    <div class="panel"><h3>SPRING</h3><pre><span class="ln">(z1 / <span class="g">discard-01</span></span>
-<span class="ln">      <span class="role">:ARG0</span> (z2 / <span class="g">government-organization</span></span>
-<span class="ln">            <span class="role">:ARG0-of</span> (z3 / <span class="g">govern-01</span>)</span>
-<span class="ln">            <span class="role">:mod</span> (z4 / <span class="g">central</span>))</span>
-<span class="ln">      <span class="role">:ARG1</span> (z5 / <span class="r">thing</span></span>
-<span class="ln">            <span class="role">:ARG1-of</span> (z6 / <span class="g">same-01</span>))</span>
-<span class="ln">      <span class="role">:time</span> (z7 / <span class="g">consider-02</span></span>
-<span class="ln">            <span class="role">:ARG0</span> (z8 / <span class="g">government-organization</span></span>
-<span class="ln">                  <span class="role">:name</span> (z9 / <span class="g">name</span></span>
-<span class="ln">                        <span class="role">:op1</span> <span class="g">&quot;Supreme&quot;</span></span>
-<span class="ln">                        <span class="role">:op2</span> <span class="g">&quot;Court&quot;</span>))</span>
-<span class="ln">            <span class="role">:ARG1</span> (z10 / <span class="r">thing</span></span>
-<span class="ln">                  <span class="role">:ARG1-of</span> (z11 / <span class="g">find-01</span></span>
-<span class="ln">                        <span class="role">:ARG0</span> (z12 / <span class="g">committee</span>))))</span>
-<span class="ln">      <span class="role">:manner</span> (z13 / <span class="g">deem-01</span></span>
-<span class="ln">            <span class="role">:ARG0</span> z2</span>
-<span class="ln">            <span class="role">:ARG1</span> (z14 / <span class="g">flaw-01</span></span>
-<span class="ln">                  <span class="role">:ARG1</span> (z15 / <span class="g">report-01</span>))))</span></pre></div>
-    <div class="panel"><h3>AGENT</h3><pre><span class="ln">(d / <span class="g">discard-01</span></span>
-<span class="ln">      <span class="role">:ARG0</span> (g / <span class="g">gov-entity</span></span>
-<span class="defect">            <span class="role">:legal-type</span> <span class="g">&quot;state-government&quot;</span></span>
-<span class="ln">            <span class="role">:legal-name</span> <span class="g">&quot;Central Government of India&quot;</span>)</span>
-<span class="ln">      <span class="role">:ARG1</span> (r / <span class="g">legal-instrument</span></span>
-<span class="ln">            <span class="role">:legal-name</span> <span class="g">&quot;Report of the Schedule Caste Verification Committee&quot;</span>)</span>
-<span class="ln">      <span class="role">:time</span> (c / <span class="g">consider-01</span></span>
-<span class="ln">            <span class="role">:ARG0</span> (sc / <span class="g">gov-entity</span></span>
-<span class="ln">                  <span class="role">:legal-type</span> <span class="g">&quot;court&quot;</span></span>
-<span class="ln">                  <span class="role">:legal-name</span> <span class="g">&quot;Supreme Court of India&quot;</span></span>
-<span class="ln">                  <span class="role">:wiki</span> <span class="g">&quot;Supreme_Court_of_India&quot;</span>)</span>
-<span class="ln">            <span class="role">:ARG1</span> (f / <span class="g">find-01</span></span>
-<span class="ln">                  <span class="role">:ARG0</span> (com / <span class="g">gov-entity</span></span>
-<span class="ln">                        <span class="role">:legal-type</span> <span class="g">&quot;statutory-body&quot;</span></span>
-<span class="ln">                        <span class="role">:legal-name</span> <span class="g">&quot;Schedule Caste Verification Committee&quot;</span>)</span>
-<span class="ln">                  <span class="role">:ARG1</span> r))</span>
-<span class="ln">      <span class="role">:manner</span> (de / <span class="g">deem-01</span></span>
-<span class="ln">            <span class="role">:ARG0</span> g</span>
-<span class="ln">            <span class="role">:ARG1</span> (f2 / <span class="g">flaw-01</span></span>
-<span class="ln">                  <span class="role">:ARG1</span> r)))</span></pre></div>
+
+    <div><p class="label">SPRING</p><pre>(z1 / discard-01
+      :ARG0 (z2 / government-organization
+            :ARG0-of (z3 / govern-01)
+            :mod (z4 / central))
+      :ARG1 (z5 / thing
+            :ARG1-of (z6 / same-01))
+      :time (z7 / consider-02
+            :ARG0 (z8 / government-organization
+                  :name (z9 / name
+                        :op1 &quot;Supreme&quot;
+                        :op2 &quot;Court&quot;))
+            :ARG1 (z10 / thing
+                  :ARG1-of (z11 / find-01
+                        :ARG0 (z12 / committee))))
+      :manner (z13 / deem-01
+            :ARG0 z2
+            :ARG1 (z14 / flaw-01
+                  :ARG1 (z15 / report-01))))</pre></div>
+
+    <div><p class="label">AGENT</p><pre>(d / discard-01
+      :ARG0 (g / gov-entity
+            :legal-type &quot;state-government&quot;
+            :legal-name &quot;Central Government of India&quot;)
+      :ARG1 (r / legal-instrument
+            :legal-name &quot;Report of the Schedule Caste Verification Committee&quot;)
+      :time (c / consider-01
+            :ARG0 (sc / gov-entity
+                  :legal-type &quot;court&quot;
+                  :legal-name &quot;Supreme Court of India&quot;
+                  :wiki &quot;Supreme_Court_of_India&quot;)
+            :ARG1 (f / find-01
+                  :ARG0 (com / gov-entity
+                        :legal-type &quot;statutory-body&quot;
+                        :legal-name &quot;Schedule Caste Verification Committee&quot;)
+                  :ARG1 r))
+      :manner (de / deem-01
+            :ARG0 g
+            :ARG1 (f2 / flaw-01
+                  :ARG1 r)))</pre></div>
+
   </div>
+
 </section>
+
 <h2>CLEAN</h2>
 
-<section class="case clean" id="legal-000012">
-  <div class="chead"><span class="badge clean">CLEAN</span> <code>legal-000012</code>
-    <span class="muted">livelaw · article 1 · Equal Access To Joy: Disability And Right To Entertainment</span></div>
-  <div class="sent">Sections 29 and 30 recognise the participation of persons with disabilities in cultural, recreational and sporting activity, while sections 40 and 42 address accessibility standards, access to information and compliance with accessibility requirements.</div>
+<section class="case" id="legal-000012">
+
+  <p class="chead"><code>legal-000012</code> &middot; livelaw · article 1 · Equal Access To Joy: Disability And Right To Entertainment</p>
+
+  <p class="sent">Sections 29 and 30 recognise the participation of persons with disabilities in cultural, recreational and sporting activity, while sections 40 and 42 address accessibility standards, access to information and compliance with accessibility requirements.</p>
+
   <div class="cols">
-    <div class="panel"><h3>SPRING</h3><pre><span class="ln">(z1 / <span class="g">contrast-01</span></span>
-<span class="ln">      <span class="role">:ARG1</span> (z2 / <span class="g">recognize-02</span></span>
-<span class="ln">            <span class="role">:ARG0</span> (z3 / <span class="g">and</span></span>
-<span class="ln">                  <span class="role">:op1</span> (z4 / <span class="g">section</span></span>
-<span class="ln">                        <span class="role">:mod</span> <span class="g">29</span>)</span>
-<span class="ln">                  <span class="role">:op2</span> (z5 / <span class="g">section</span></span>
-<span class="ln">                        <span class="role">:mod</span> <span class="g">30</span>))</span>
-<span class="ln">            <span class="role">:ARG1</span> (z6 / <span class="g">participate-01</span></span>
-<span class="ln">                  <span class="role">:ARG0</span> (z7 / <span class="g">person</span></span>
-<span class="ln">                        <span class="role">:ARG0-of</span> (z8 / <span class="g">have-03</span></span>
-<span class="ln">                              <span class="role">:ARG1</span> (z9 / <span class="g">disability</span>)))</span>
-<span class="ln">                  <span class="role">:ARG1</span> (z10 / <span class="g">and</span></span>
-<span class="ln">                        <span class="role">:op1</span> (z11 / <span class="g">activity-06</span></span>
-<span class="ln">                              <span class="role">:mod</span> (z12 / <span class="g">culture</span>))</span>
-<span class="ln">                        <span class="role">:op2</span> (z13 / <span class="g">activity-06</span></span>
-<span class="ln">                              <span class="role">:mod</span> (z14 / <span class="g">recreation-02</span>))</span>
-<span class="ln">                        <span class="role">:op3</span> (z15 / <span class="g">activity-06</span></span>
-<span class="ln">                              <span class="role">:mod</span> (z16 / <span class="g">sport</span>))))))</span></pre></div>
-    <div class="panel"><h3>AGENT</h3><pre><span class="ln">(c / <span class="g">contrast-01</span></span>
-<span class="ln">      <span class="role">:ARG1</span> (r / <span class="g">recognize-01</span></span>
-<span class="ln">            <span class="role">:ARG0</span> (a1 / <span class="g">and</span></span>
-<span class="ln">                  <span class="role">:op1</span> (p1 / <span class="g">provision</span></span>
-<span class="ln">                        <span class="role">:legal-level</span> <span class="g">&quot;section&quot;</span></span>
-<span class="ln">                        <span class="role">:legal-name</span> <span class="g">&quot;Section 29&quot;</span>)</span>
-<span class="ln">                  <span class="role">:op2</span> (p2 / <span class="g">provision</span></span>
-<span class="ln">                        <span class="role">:legal-level</span> <span class="g">&quot;section&quot;</span></span>
-<span class="ln">                        <span class="role">:legal-name</span> <span class="g">&quot;Section 30&quot;</span>))</span>
-<span class="ln">            <span class="role">:ARG1</span> (p3 / <span class="g">participate-01</span></span>
-<span class="ln">                  <span class="role">:ARG0</span> (p4 / <span class="g">person</span></span>
-<span class="ln">                        <span class="role">:ARG0-of</span> (h / <span class="g">have-03</span></span>
-<span class="ln">                              <span class="role">:ARG1</span> (d / <span class="g">disability</span>)))</span>
-<span class="ln">                  <span class="role">:ARG1</span> (a2 / <span class="g">and</span></span>
-<span class="ln">                        <span class="role">:op1</span> (act1 / <span class="g">activity</span></span>
-<span class="ln">                              <span class="role">:mod</span> (c1 / <span class="g">culture</span>))</span>
-<span class="ln">                        <span class="role">:op2</span> (act2 / <span class="g">activity</span></span>
-<span class="ln">                              <span class="role">:mod</span> (r1 / <span class="g">recreation</span>))</span>
-<span class="ln">                        <span class="role">:op3</span> (act3 / <span class="g">activity</span></span>
-<span class="ln">                              <span class="role">:mod</span> (s / <span class="g">sport</span>)))))</span>
-<span class="ln">      <span class="role">:ARG2</span> (a / <span class="g">address-01</span></span>
-<span class="ln">            <span class="role">:ARG0</span> (a3 / <span class="g">and</span></span>
-<span class="ln">                  <span class="role">:op1</span> (p5 / <span class="g">provision</span></span>
-<span class="ln">                        <span class="role">:legal-level</span> <span class="g">&quot;section&quot;</span></span>
-<span class="ln">                        <span class="role">:legal-name</span> <span class="g">&quot;Section 40&quot;</span>)</span>
-<span class="ln">                  <span class="role">:op2</span> (p6 / <span class="g">provision</span></span>
-<span class="ln">                        <span class="role">:legal-level</span> <span class="g">&quot;section&quot;</span></span>
-<span class="ln">                        <span class="role">:legal-name</span> <span class="g">&quot;Section 42&quot;</span>))</span>
-<span class="ln">            <span class="role">:ARG1</span> (a4 / <span class="g">and</span></span>
-<span class="ln">                  <span class="role">:op1</span> (s1 / <span class="g">standard</span></span>
-<span class="ln">                        <span class="role">:mod</span> (a5 / <span class="g">accessibility</span>))</span>
-<span class="ln">                  <span class="role">:op2</span> (a6 / <span class="g">access</span></span>
-<span class="ln">                        <span class="role">:ARG1</span> (i / <span class="g">information</span>))</span>
-<span class="ln">                  <span class="role">:op3</span> (c2 / <span class="g">compliance</span></span>
-<span class="ln">                        <span class="role">:ARG1</span> (r2 / <span class="g">requirement</span></span>
-<span class="ln">                              <span class="role">:mod</span> (a7 / <span class="g">accessibility</span>))))))</span></pre></div>
+
+    <div><p class="label">SPRING</p><pre>(z1 / contrast-01
+      :ARG1 (z2 / recognize-02
+            :ARG0 (z3 / and
+                  :op1 (z4 / section
+                        :mod 29)
+                  :op2 (z5 / section
+                        :mod 30))
+            :ARG1 (z6 / participate-01
+                  :ARG0 (z7 / person
+                        :ARG0-of (z8 / have-03
+                              :ARG1 (z9 / disability)))
+                  :ARG1 (z10 / and
+                        :op1 (z11 / activity-06
+                              :mod (z12 / culture))
+                        :op2 (z13 / activity-06
+                              :mod (z14 / recreation-02))
+                        :op3 (z15 / activity-06
+                              :mod (z16 / sport))))))</pre></div>
+
+    <div><p class="label">AGENT</p><pre>(c / contrast-01
+      :ARG1 (r / recognize-01
+            :ARG0 (a1 / and
+                  :op1 (p1 / provision
+                        :legal-level &quot;section&quot;
+                        :legal-name &quot;Section 29&quot;)
+                  :op2 (p2 / provision
+                        :legal-level &quot;section&quot;
+                        :legal-name &quot;Section 30&quot;))
+            :ARG1 (p3 / participate-01
+                  :ARG0 (p4 / person
+                        :ARG0-of (h / have-03
+                              :ARG1 (d / disability)))
+                  :ARG1 (a2 / and
+                        :op1 (act1 / activity
+                              :mod (c1 / culture))
+                        :op2 (act2 / activity
+                              :mod (r1 / recreation))
+                        :op3 (act3 / activity
+                              :mod (s / sport)))))
+      :ARG2 (a / address-01
+            :ARG0 (a3 / and
+                  :op1 (p5 / provision
+                        :legal-level &quot;section&quot;
+                        :legal-name &quot;Section 40&quot;)
+                  :op2 (p6 / provision
+                        :legal-level &quot;section&quot;
+                        :legal-name &quot;Section 42&quot;))
+            :ARG1 (a4 / and
+                  :op1 (s1 / standard
+                        :mod (a5 / accessibility))
+                  :op2 (a6 / access
+                        :ARG1 (i / information))
+                  :op3 (c2 / compliance
+                        :ARG1 (r2 / requirement
+                              :mod (a7 / accessibility))))))</pre></div>
+
   </div>
+
 </section>
 
-<section class="case clean" id="legal-000035">
-  <div class="chead"><span class="badge clean">CLEAN</span> <code>legal-000035</code>
-    <span class="muted">livelaw · article 1 · Equal Access To Joy: Disability And Right To Entertainment</span></div>
-  <div class="sent">Union of India, the Supreme Court found that Rule 15 of the RPwD Rules, which used merely &quot;recommendatory&quot; language for accessibility compliance, was ultra vires to RPwD Act, and directed the government to frame genuinely mandatory rules instead.</div>
+<section class="case" id="legal-000035">
+
+  <p class="chead"><code>legal-000035</code> &middot; livelaw · article 1 · Equal Access To Joy: Disability And Right To Entertainment</p>
+
+  <p class="sent">Union of India, the Supreme Court found that Rule 15 of the RPwD Rules, which used merely &quot;recommendatory&quot; language for accessibility compliance, was ultra vires to RPwD Act, and directed the government to frame genuinely mandatory rules instead.</p>
+
   <div class="cols">
-    <div class="panel"><h3>SPRING</h3><pre><span class="ln">(z1 / <span class="g">and</span></span>
-<span class="ln">      <span class="role">:op1</span> (z2 / <span class="r">country</span></span>
-<span class="ln">            <span class="role">:name</span> (z3 / <span class="g">name</span></span>
-<span class="ln">                  <span class="role">:op1</span> <span class="g">&quot;Union&quot;</span></span>
-<span class="ln">                  <span class="role">:op2</span> <span class="r">&quot;of&quot;</span></span>
-<span class="ln">                  <span class="role">:op3</span> <span class="g">&quot;India&quot;</span>))</span>
-<span class="ln">      <span class="role">:op2</span> (z4 / <span class="g">find-01</span></span>
-<span class="ln">            <span class="role">:ARG0</span> (z5 / <span class="r">government-organization</span></span>
-<span class="ln">                  <span class="role">:name</span> (z6 / <span class="g">name</span></span>
-<span class="ln">                        <span class="role">:op1</span> <span class="g">&quot;Supreme&quot;</span></span>
-<span class="ln">                        <span class="role">:op2</span> <span class="g">&quot;Court&quot;</span>))</span>
-<span class="ln">            <span class="role">:ARG1</span> (z7 / <span class="g">vires</span></span>
-<span class="ln">                  <span class="role">:mod</span> (z8 / <span class="g">ultra</span>)</span>
-<span class="ln">                  <span class="role">:domain</span> (z9 / <span class="g">rule</span></span>
-<span class="ln">                        <span class="role">:mod</span> <span class="g">15</span></span>
-<span class="ln">                        <span class="role">:part-of</span> (z10 / <span class="g">rule</span></span>
-<span class="ln">                              <span class="role">:name</span> (z11 / <span class="g">name</span></span>
-<span class="ln">                                    <span class="role">:op1</span> <span class="g">&quot;RPwD&quot;</span></span>
-<span class="ln">                                    <span class="role">:op2</span> <span class="g">&quot;Rules&quot;</span>)</span>
-<span class="ln">                              <span class="role">:ARG0-of</span> (z12 / <span class="g">use-01</span></span>
-<span class="ln">                                    <span class="role">:ARG1</span> (z13 / <span class="g">language</span></span>
-<span class="ln">                                          <span class="role">:ARG1-of</span> (z14 / <span class="g">recommend-01</span>)</span>
-<span class="ln">                                          <span class="role">:mod</span> (z15 / <span class="r">mere</span>))</span>
-<span class="ln">                                    <span class="role">:ARG2</span> (z16 / <span class="g">comply-01</span></span>
-<span class="ln">                                          <span class="role">:ARG1</span> (z17 / <span class="g">access-01</span></span>
-<span class="ln">                                                <span class="role">:ARG1-of</span> (z18 / <span class="g">possible-01</span>)))))))</span>
-<span class="ln">            <span class="role">:prep-to</span> (z19 / <span class="r">law</span></span>
-<span class="ln">                  <span class="role">:name</span> (z20 / <span class="g">name</span></span>
-<span class="ln">                        <span class="role">:op1</span> <span class="g">&quot;Act&quot;</span>)</span>
-<span class="ln">                  <span class="role">:mod</span> (z21 / <span class="r">parent</span>))))</span></pre></div>
-    <div class="panel"><h3>AGENT</h3><pre><span class="ln">(f / <span class="g">find-01</span></span>
-<span class="ln">      <span class="role">:ARG0</span> (c / <span class="g">gov-entity</span></span>
-<span class="ln">            <span class="role">:legal-type</span> <span class="g">&quot;court&quot;</span></span>
-<span class="ln">            <span class="role">:legal-name</span> <span class="g">&quot;Supreme Court of India&quot;</span></span>
-<span class="ln">            <span class="role">:wiki</span> <span class="g">&quot;Supreme_Court_of_India&quot;</span>)</span>
-<span class="ln">      <span class="role">:ARG1</span> (a / <span class="g">and</span></span>
-<span class="ln">            <span class="role">:op1</span> (u / <span class="g">ultra-vires</span></span>
-<span class="ln">                  <span class="role">:ARG1</span> (p / <span class="g">provision</span></span>
-<span class="ln">                        <span class="role">:legal-name</span> <span class="g">&quot;Rule 15&quot;</span></span>
-<span class="ln">                        <span class="role">:part-of</span> (r / <span class="g">regulation</span></span>
-<span class="ln">                              <span class="role">:legal-name</span> <span class="g">&quot;RPwD Rules&quot;</span></span>
-<span class="ln">                              <span class="role">:ARG0-of</span> (u2 / <span class="g">use-01</span></span>
-<span class="ln">                                    <span class="role">:ARG1</span> (l / <span class="g">language</span></span>
-<span class="ln">                                          <span class="role">:mod</span> <span class="g">&quot;recommendatory&quot;</span>)</span>
-<span class="ln">                                    <span class="role">:ARG2</span> (c2 / <span class="g">comply-01</span></span>
-<span class="ln">                                          <span class="role">:ARG1</span> (a2 / <span class="g">access-01</span>)))))</span>
-<span class="ln">                  <span class="role">:ARG2</span> (s / <span class="g">statute</span></span>
-<span class="ln">                        <span class="role">:legal-name</span> <span class="g">&quot;RPwD Act&quot;</span></span>
-<span class="ln">                        <span class="role">:wiki</span> <span class="g">&quot;Rights_of_Persons_with_Disabilities_Act_2016&quot;</span>))</span>
-<span class="ln">            <span class="role">:op2</span> (d / <span class="g">direct-01</span></span>
-<span class="ln">                  <span class="role">:ARG0</span> c</span>
-<span class="ln">                  <span class="role">:ARG1</span> (g / <span class="g">gov-entity</span></span>
-<span class="ln">                        <span class="role">:legal-name</span> <span class="g">&quot;Union of India&quot;</span>)</span>
-<span class="ln">                  <span class="role">:ARG2</span> (f2 / <span class="g">frame-01</span></span>
-<span class="ln">                        <span class="role">:ARG1</span> (r2 / <span class="g">regulation</span></span>
-<span class="ln">                              <span class="role">:mod</span> <span class="g">&quot;mandatory&quot;</span>)))))</span></pre></div>
+
+    <div><p class="label">SPRING</p><pre>(z1 / and
+      :op1 (z2 / country
+            :name (z3 / name
+                  :op1 &quot;Union&quot;
+                  :op2 &quot;of&quot;
+                  :op3 &quot;India&quot;))
+      :op2 (z4 / find-01
+            :ARG0 (z5 / government-organization
+                  :name (z6 / name
+                        :op1 &quot;Supreme&quot;
+                        :op2 &quot;Court&quot;))
+            :ARG1 (z7 / vires
+                  :mod (z8 / ultra)
+                  :domain (z9 / rule
+                        :mod 15
+                        :part-of (z10 / rule
+                              :name (z11 / name
+                                    :op1 &quot;RPwD&quot;
+                                    :op2 &quot;Rules&quot;)
+                              :ARG0-of (z12 / use-01
+                                    :ARG1 (z13 / language
+                                          :ARG1-of (z14 / recommend-01)
+                                          :mod (z15 / mere))
+                                    :ARG2 (z16 / comply-01
+                                          :ARG1 (z17 / access-01
+                                                :ARG1-of (z18 / possible-01)))))))
+            :prep-to (z19 / law
+                  :name (z20 / name
+                        :op1 &quot;Act&quot;)
+                  :mod (z21 / parent))))</pre></div>
+
+    <div><p class="label">AGENT</p><pre>(f / find-01
+      :ARG0 (c / gov-entity
+            :legal-type &quot;court&quot;
+            :legal-name &quot;Supreme Court of India&quot;
+            :wiki &quot;Supreme_Court_of_India&quot;)
+      :ARG1 (a / and
+            :op1 (u / ultra-vires
+                  :ARG1 (p / provision
+                        :legal-name &quot;Rule 15&quot;
+                        :part-of (r / regulation
+                              :legal-name &quot;RPwD Rules&quot;
+                              :ARG0-of (u2 / use-01
+                                    :ARG1 (l / language
+                                          :mod &quot;recommendatory&quot;)
+                                    :ARG2 (c2 / comply-01
+                                          :ARG1 (a2 / access-01)))))
+                  :ARG2 (s / statute
+                        :legal-name &quot;RPwD Act&quot;
+                        :wiki &quot;Rights_of_Persons_with_Disabilities_Act_2016&quot;))
+            :op2 (d / direct-01
+                  :ARG0 c
+                  :ARG1 (g / gov-entity
+                        :legal-name &quot;Union of India&quot;)
+                  :ARG2 (f2 / frame-01
+                        :ARG1 (r2 / regulation
+                              :mod &quot;mandatory&quot;)))))</pre></div>
+
   </div>
+
 </section>
 
-<section class="case clean" id="legal-000269">
-  <div class="chead"><span class="badge clean">CLEAN</span> <code>legal-000269</code>
-    <span class="muted">livelaw · article 6 · Detained, Not Arrested: Do Article 22 Safeguards Reach Preventive Police Detentions?</span></div>
-  <div class="sent">One person detained during the protests, who asked not to be named, told me that they were picked up by the police near Mandi House and later left at Narela, on the northern edge of the city, roughly 40 kilometres away.</div>
+<section class="case" id="legal-000269">
+
+  <p class="chead"><code>legal-000269</code> &middot; livelaw · article 6 · Detained, Not Arrested: Do Article 22 Safeguards Reach Preventive Police Detentions?</p>
+
+  <p class="sent">One person detained during the protests, who asked not to be named, told me that they were picked up by the police near Mandi House and later left at Narela, on the northern edge of the city, roughly 40 kilometres away.</p>
+
   <div class="cols">
-    <div class="panel"><h3>SPRING</h3><pre><span class="ln">(z1 / <span class="g">tell-01</span></span>
-<span class="ln">      <span class="role">:ARG0</span> (z2 / <span class="g">person</span></span>
-<span class="ln">            <span class="role">:quant</span> <span class="g">1</span></span>
-<span class="ln">            <span class="role">:ARG1-of</span> (z3 / <span class="g">detain-01</span></span>
-<span class="ln">                  <span class="role">:time</span> (z4 / <span class="g">protest-01</span>))</span>
-<span class="ln">            <span class="role">:ARG0-of</span> (z5 / <span class="g">ask-02</span></span>
-<span class="ln">                  <span class="role">:ARG1</span> (z6 / <span class="g">name-01</span></span>
-<span class="ln">                        <span class="role">:polarity</span> -</span>
-<span class="ln">                        <span class="role">:ARG1</span> z2)))</span>
-<span class="ln">      <span class="role">:ARG1</span> (z7 / <span class="g">and</span></span>
-<span class="ln">            <span class="role">:op1</span> (z8 / <span class="g">pick-up-04</span></span>
-<span class="ln">                  <span class="role">:ARG0</span> (z9 / <span class="g">police</span>)</span>
-<span class="ln">                  <span class="role">:ARG1</span> z2</span>
-<span class="ln">                  <span class="role">:ARG1-of</span> (z10 / <span class="g">near-02</span></span>
-<span class="ln">                        <span class="role">:ARG2</span> (z11 / <span class="g">building</span></span>
-<span class="ln">                              <span class="role">:name</span> (z12 / <span class="g">name</span></span>
-<span class="ln">                                    <span class="role">:op1</span> <span class="g">&quot;Mandi&quot;</span></span>
-<span class="ln">                                    <span class="role">:op2</span> <span class="g">&quot;House&quot;</span>))))</span>
-<span class="ln">            <span class="role">:op2</span> (z13 / <span class="g">leave-11</span></span>
-<span class="ln">                  <span class="role">:ARG0</span> z2</span>
-<span class="ln">                  <span class="role">:ARG1</span> (z14 / <span class="g">city</span></span>
-<span class="ln">                        <span class="role">:name</span> (z15 / <span class="g">name</span></span>
-<span class="ln">                              <span class="role">:op1</span> <span class="g">&quot;Narela&quot;</span>)</span>
-<span class="ln">                        <span class="role">:location</span> (z16 / <span class="g">edge</span></span>
-<span class="ln">                              <span class="role">:mod</span> (z17 / <span class="g">north</span>)</span>
-<span class="ln">                              <span class="role">:part-of</span> (z18 / <span class="g">city</span>))</span>
-<span class="ln">                        <span class="role">:location</span> (z19 / <span class="g">roughly</span></span>
-<span class="ln">                              <span class="role">:op1</span> (z20 / <span class="g">distance-quantity</span></span>
-<span class="ln">                                    <span class="role">:quant</span> <span class="g">40</span></span>
-<span class="ln">                                    <span class="role">:unit</span> (z21 / <span class="g">kilometer</span>))</span>
-<span class="ln">                              <span class="role">:direction</span> (z22 / <span class="r">away</span>)))</span>
-<span class="ln">                  <span class="role">:time</span> (z23 / <span class="g">after</span></span>
-<span class="ln">                        <span class="role">:op1</span> z8)))</span>
-<span class="ln">      <span class="role">:ARG2</span> (z24 / i))</span></pre></div>
-    <div class="panel"><h3>AGENT</h3><pre><span class="ln">(t / <span class="g">tell-01</span></span>
-<span class="ln">      <span class="role">:ARG0</span> (p / <span class="g">person</span></span>
-<span class="ln">            <span class="role">:quant</span> <span class="g">1</span></span>
-<span class="ln">            <span class="role">:ARG1-of</span> (d / <span class="g">detain-01</span></span>
-<span class="ln">                  <span class="role">:time</span> (pr / <span class="g">protest-01</span>))</span>
-<span class="ln">            <span class="role">:ARG0-of</span> (a / <span class="g">ask-02</span></span>
-<span class="ln">                  <span class="role">:ARG1</span> (n / <span class="g">name-01</span></span>
-<span class="ln">                        <span class="role">:polarity</span> -</span>
-<span class="ln">                        <span class="role">:ARG1</span> p)))</span>
-<span class="ln">      <span class="role">:ARG1</span> (a2 / <span class="g">and</span></span>
-<span class="ln">            <span class="role">:op1</span> (p2 / <span class="g">pick-up-04</span></span>
-<span class="ln">                  <span class="role">:ARG0</span> (p3 / <span class="g">gov-entity</span></span>
-<span class="ln">                        <span class="role">:legal-name</span> <span class="g">&quot;police&quot;</span>)</span>
-<span class="ln">                  <span class="role">:ARG1</span> p</span>
-<span class="ln">                  <span class="role">:location</span> (n2 / <span class="g">location</span></span>
-<span class="ln">                        <span class="role">:mod</span> (n3 / <span class="g">near-02</span></span>
-<span class="ln">                              <span class="role">:ARG1</span> (b / <span class="g">building</span></span>
-<span class="ln">                                    <span class="role">:name</span> <span class="g">&quot;Mandi House&quot;</span>))))</span>
-<span class="ln">            <span class="role">:op2</span> (l / <span class="g">leave-11</span></span>
-<span class="ln">                  <span class="role">:ARG0</span> p</span>
-<span class="ln">                  <span class="role">:location</span> (l2 / <span class="g">location</span></span>
-<span class="ln">                        <span class="role">:name</span> <span class="g">&quot;Narela&quot;</span></span>
-<span class="ln">                        <span class="role">:part-of</span> (e / <span class="g">edge</span></span>
-<span class="ln">                              <span class="role">:mod</span> (n4 / <span class="g">north</span>)</span>
-<span class="ln">                              <span class="role">:part-of</span> (c / <span class="g">city</span>))</span>
-<span class="ln">                        <span class="role">:distance</span> (d2 / <span class="g">distance-quantity</span></span>
-<span class="ln">                              <span class="role">:quant</span> <span class="g">40</span></span>
-<span class="ln">                              <span class="role">:unit</span> (k / <span class="g">kilometer</span>)</span>
-<span class="ln">                              <span class="role">:mod</span> (r / <span class="g">roughly</span>)))</span>
-<span class="ln">                  <span class="role">:time</span> (a3 / <span class="g">after</span></span>
-<span class="ln">                        <span class="role">:op1</span> p2)))</span>
-<span class="ln">      <span class="role">:ARG2</span> (i / i))</span></pre></div>
+
+    <div><p class="label">SPRING</p><pre>(z1 / tell-01
+      :ARG0 (z2 / person
+            :quant 1
+            :ARG1-of (z3 / detain-01
+                  :time (z4 / protest-01))
+            :ARG0-of (z5 / ask-02
+                  :ARG1 (z6 / name-01
+                        :polarity -
+                        :ARG1 z2)))
+      :ARG1 (z7 / and
+            :op1 (z8 / pick-up-04
+                  :ARG0 (z9 / police)
+                  :ARG1 z2
+                  :ARG1-of (z10 / near-02
+                        :ARG2 (z11 / building
+                              :name (z12 / name
+                                    :op1 &quot;Mandi&quot;
+                                    :op2 &quot;House&quot;))))
+            :op2 (z13 / leave-11
+                  :ARG0 z2
+                  :ARG1 (z14 / city
+                        :name (z15 / name
+                              :op1 &quot;Narela&quot;)
+                        :location (z16 / edge
+                              :mod (z17 / north)
+                              :part-of (z18 / city))
+                        :location (z19 / roughly
+                              :op1 (z20 / distance-quantity
+                                    :quant 40
+                                    :unit (z21 / kilometer))
+                              :direction (z22 / away)))
+                  :time (z23 / after
+                        :op1 z8)))
+      :ARG2 (z24 / i))</pre></div>
+
+    <div><p class="label">AGENT</p><pre>(t / tell-01
+      :ARG0 (p / person
+            :quant 1
+            :ARG1-of (d / detain-01
+                  :time (pr / protest-01))
+            :ARG0-of (a / ask-02
+                  :ARG1 (n / name-01
+                        :polarity -
+                        :ARG1 p)))
+      :ARG1 (a2 / and
+            :op1 (p2 / pick-up-04
+                  :ARG0 (p3 / gov-entity
+                        :legal-name &quot;police&quot;)
+                  :ARG1 p
+                  :location (n2 / location
+                        :mod (n3 / near-02
+                              :ARG1 (b / building
+                                    :name &quot;Mandi House&quot;))))
+            :op2 (l / leave-11
+                  :ARG0 p
+                  :location (l2 / location
+                        :name &quot;Narela&quot;
+                        :part-of (e / edge
+                              :mod (n4 / north)
+                              :part-of (c / city))
+                        :distance (d2 / distance-quantity
+                              :quant 40
+                              :unit (k / kilometer)
+                              :mod (r / roughly)))
+                  :time (a3 / after
+                        :op1 p2)))
+      :ARG2 (i / i))</pre></div>
+
   </div>
+
 </section>
 
-<section class="case clean" id="legal-000421">
-  <div class="chead"><span class="badge clean">CLEAN</span> <code>legal-000421</code>
-    <span class="muted">indiacorplaw · article 8 · The Yes Bank AT-1 Judgment: Due Process, Legitimate Expectations and the Limits of Regulatory Discretion</span></div>
-  <div class="sent">Effectively, Supreme Court of India found that the dropping of the write-down provisions from the final scheme created a legitimate expectation that AT-1 bonds will not be written down by RBI-appointed administrator.</div>
+<section class="case" id="legal-000421">
+
+  <p class="chead"><code>legal-000421</code> &middot; indiacorplaw · article 8 · The Yes Bank AT-1 Judgment: Due Process, Legitimate Expectations and the Limits of Regulatory Discretion</p>
+
+  <p class="sent">Effectively, Supreme Court of India found that the dropping of the write-down provisions from the final scheme created a legitimate expectation that AT-1 bonds will not be written down by RBI-appointed administrator.</p>
+
   <div class="cols">
-    <div class="panel"><h3>SPRING</h3><pre><span class="ln">(z1 / <span class="g">find-02</span></span>
-<span class="ln">      <span class="role">:ARG0</span> (z2 / <span class="r">government-organization</span></span>
-<span class="ln">            <span class="role">:name</span> (z3 / <span class="g">name</span></span>
-<span class="ln">                  <span class="role">:op1</span> <span class="g">&quot;Court&quot;</span>))</span>
-<span class="ln">      <span class="role">:ARG1</span> (z4 / <span class="g">create-01</span></span>
-<span class="ln">            <span class="role">:ARG0</span> (z5 / <span class="g">drop-05</span></span>
-<span class="ln">                  <span class="role">:ARG1</span> (z6 / <span class="g">provision</span></span>
-<span class="ln">                        <span class="role">:ARG1-of</span> (z7 / <span class="g">write-down-08</span>))</span>
-<span class="ln">                  <span class="role">:ARG2</span> (z8 / <span class="r">scheme</span></span>
-<span class="ln">                        <span class="role">:mod</span> (z9 / <span class="g">final</span>)))</span>
-<span class="ln">            <span class="role">:ARG1</span> (z10 / <span class="g">expect-01</span></span>
-<span class="ln">                  <span class="role">:ARG1</span> (z11 / <span class="g">write-down-08</span></span>
-<span class="ln">                        <span class="role">:polarity</span> -</span>
-<span class="ln">                        <span class="role">:ARG0</span> (z12 / <span class="r">person</span></span>
-<span class="ln">                              <span class="role">:ARG0-of</span> (z13 / <span class="g">administrate-01</span>))</span>
-<span class="ln">                        <span class="role">:ARG1</span> (z14 / <span class="g">bond</span>))</span>
-<span class="ln">                  <span class="role">:ARG1-of</span> (z15 / <span class="g">legitimate-02</span>)))</span>
-<span class="ln">      <span class="role">:ARG1-of</span> (z16 / <span class="g">effective-04</span>))</span></pre></div>
-    <div class="panel"><h3>AGENT</h3><pre><span class="ln">(f / <span class="g">find-02</span></span>
-<span class="ln">      <span class="role">:ARG0</span> (s / <span class="g">gov-entity</span> <span class="role">:legal-name</span> <span class="g">&quot;Supreme Court of India&quot;</span>)</span>
-<span class="ln">      <span class="role">:ARG1</span> (c / <span class="g">create-01</span></span>
-<span class="ln">            <span class="role">:ARG0</span> (d / <span class="g">drop-05</span></span>
-<span class="ln">                  <span class="role">:ARG1</span> (p / <span class="g">provision</span></span>
-<span class="ln">                        <span class="role">:ARG1-of</span> (w1 / <span class="g">write-down-08</span>))</span>
-<span class="ln">                  <span class="role">:ARG2</span> (s2 / <span class="g">legal-instrument</span></span>
-<span class="ln">                        <span class="role">:mod</span> (f2 / <span class="g">final</span>)))</span>
-<span class="ln">            <span class="role">:ARG1</span> (e / <span class="g">expect-01</span></span>
-<span class="ln">                  <span class="role">:ARG1</span> (w2 / <span class="g">write-down-08</span></span>
-<span class="ln">                        <span class="role">:polarity</span> -</span>
-<span class="ln">                        <span class="role">:ARG0</span> (a / <span class="g">gov-entity</span> <span class="role">:legal-name</span> <span class="g">&quot;RBI-appointed administrator&quot;</span>)</span>
-<span class="ln">                        <span class="role">:ARG1</span> (b / <span class="g">legal-instrument</span> <span class="role">:legal-name</span> <span class="g">&quot;AT-1 bonds&quot;</span>))</span>
-<span class="ln">                  <span class="role">:ARG1-of</span> (l / <span class="g">legitimate-02</span>)))</span>
-<span class="ln">      <span class="role">:ARG1-of</span> (e2 / <span class="g">effective-04</span>))</span></pre></div>
+
+    <div><p class="label">SPRING</p><pre>(z1 / find-02
+      :ARG0 (z2 / government-organization
+            :name (z3 / name
+                  :op1 &quot;Court&quot;))
+      :ARG1 (z4 / create-01
+            :ARG0 (z5 / drop-05
+                  :ARG1 (z6 / provision
+                        :ARG1-of (z7 / write-down-08))
+                  :ARG2 (z8 / scheme
+                        :mod (z9 / final)))
+            :ARG1 (z10 / expect-01
+                  :ARG1 (z11 / write-down-08
+                        :polarity -
+                        :ARG0 (z12 / person
+                              :ARG0-of (z13 / administrate-01))
+                        :ARG1 (z14 / bond))
+                  :ARG1-of (z15 / legitimate-02)))
+      :ARG1-of (z16 / effective-04))</pre></div>
+
+    <div><p class="label">AGENT</p><pre>(f / find-02
+      :ARG0 (s / gov-entity :legal-name &quot;Supreme Court of India&quot;)
+      :ARG1 (c / create-01
+            :ARG0 (d / drop-05
+                  :ARG1 (p / provision
+                        :ARG1-of (w1 / write-down-08))
+                  :ARG2 (s2 / legal-instrument
+                        :mod (f2 / final)))
+            :ARG1 (e / expect-01
+                  :ARG1 (w2 / write-down-08
+                        :polarity -
+                        :ARG0 (a / gov-entity :legal-name &quot;RBI-appointed administrator&quot;)
+                        :ARG1 (b / legal-instrument :legal-name &quot;AT-1 bonds&quot;))
+                  :ARG1-of (l / legitimate-02)))
+      :ARG1-of (e2 / effective-04))</pre></div>
+
   </div>
+
 </section>
-</body></html>
+
+</div>
+</body>
+</html>
