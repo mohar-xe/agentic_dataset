@@ -43,7 +43,23 @@ worse. The ten defective cases are the ones the new rules must repair.
 not used: the Lean Core v1.1 specification itself uses that encoding, so it is
 not a safe gold target.
 
-## Running the comparison
+## Generate the 15 graphs
+
+One command runs the agent on exactly these 15 sentences (each case sees the
+paragraph it came from and the ledger it had in the original run), writes
+`evals/gold15/predictions.jsonl`, and prints the comparison report:
+
+```bash
+.venv/bin/python scripts/run_gold15.py \
+  --model <model-id> --api-url <openai-compatible-url>
+```
+
+`AMR_MODEL` / `AMR_API_URL` / `AMR_API_KEY` work instead of the flags. The 15
+SPRING base graphs are already cached in `data/precomputed/graphs.jsonl`, so
+the local parser is not loaded. `--dry-run` checks the cases and the cache
+without calling a model; `--force` reruns from scratch.
+
+## Compare a run
 
 Self-test (expected against itself, lint every gold row):
 

@@ -267,7 +267,10 @@ target the failure families the prompt rules address.
 # self-test: every expected row must pass core AMR, the legal schema and lint
 .venv/bin/python -m legal_amr.eval_gold
 
-# compare a run; similarity is a reference report for manual review
+# generate exactly the 15 cases, then score them
+.venv/bin/python scripts/run_gold15.py --model <model-id> --api-url <url>
+
+# score an existing run; similarity is a reference report for manual review
 .venv/bin/python -m legal_amr.eval_gold --pred /path/to/records.jsonl \
   --json artifacts/analysis/gold15_run_report.json
 ```

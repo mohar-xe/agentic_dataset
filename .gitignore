@@ -7,6 +7,7 @@ __pycache__/
 config.json
 .env
 data/runs/
+evals/gold15/predictions.jsonl
 data/amr_spring.jsonl
 data/spring/
 data/kaggle_runs/
